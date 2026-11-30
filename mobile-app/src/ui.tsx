@@ -2,7 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { C, radius } from './theme';
 
-/** The few shared pieces every screen uses, matching the web app's buttons and white cards. */
+/** The few shared pieces every screen uses, in the Dealwren look: pill buttons, borderless white cards, orange count pills. */
 
 export function Button({ label, onPress, busy, kind = 'primary', style }: {
   label: string; onPress: () => void; busy?: boolean; kind?: 'primary' | 'secondary' | 'danger'; style?: StyleProp<ViewStyle>;
@@ -31,13 +31,13 @@ export function Badge({ n }: { n?: number }) {
 
 export const s = StyleSheet.create({
   button: { minHeight: 48, borderRadius: radius.button, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  primary: { backgroundColor: C.blue },
-  secondary: { backgroundColor: C.grey },
+  primary: { backgroundColor: C.action },
+  secondary: { backgroundColor: '#fff', borderWidth: 1, borderColor: C.line },
   danger: { backgroundColor: C.redSoft, borderWidth: 1, borderColor: '#f3d1d1' },
   pressed: { opacity: 0.8 },
   busy: { opacity: 0.6 },
-  buttonText: { fontSize: 15, fontWeight: '700' },
-  card: { backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, padding: 16 },
-  badge: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 6, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' },
-  badgeText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  buttonText: { fontSize: 15, fontWeight: '800' },
+  card: { backgroundColor: C.card, borderRadius: radius.card, padding: 18 },
+  badge: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 6, backgroundColor: C.orange, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { color: C.ink, fontSize: 11, fontWeight: '800' },
 });

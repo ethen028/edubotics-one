@@ -68,11 +68,11 @@ export function Timesheet({ token, open, changed }: NativeProps) {
     ]);
   }
 
-  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.blue} /></View>;
+  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.action} /></View>;
   const thisWeek = data ? data.weekStart <= data.today && data.today <= shift(data.weekStart, 6) : true;
   const future = data ? data.weekStart > data.today : false;
   return (
-    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.blue} />}>
+    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.action} />}>
       {error ? <Text style={st.error}>{error}</Text> : null}
       {data && <>
         <View style={st.weekNav}>
@@ -189,7 +189,7 @@ function LogTime({ token, week, onDone }: { token: string; week: Week; onDone: (
         {options.map((o) => (
           <Pressable key={o.value || 'other'} onPress={() => setTarget(o.value)} accessibilityRole="radio" accessibilityState={{ selected: target === o.value }}
             style={[st.option, target === o.value && st.optionOn]}>
-            <Text style={[st.optionText, target === o.value && { color: C.blue, fontWeight: '700' }]} numberOfLines={1}>{o.label}</Text>
+            <Text style={[st.optionText, target === o.value && { color: C.action, fontWeight: '700' }]} numberOfLines={1}>{o.label}</Text>
             <Text style={st.optionSub} numberOfLines={1}>{o.sub}</Text>
           </Pressable>
         ))}
@@ -247,7 +247,7 @@ const st = StyleSheet.create({
   section: { color: C.ink, fontSize: 16, fontWeight: '700', marginBottom: 10 },
   error: { color: C.red, fontSize: 14, marginVertical: 8 },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  big: { color: C.navy, fontSize: 28, fontWeight: '800' },
+  big: { color: C.dark, fontSize: 28, fontWeight: '800' },
   muted: { color: C.muted, fontSize: 13, marginTop: 2 },
   warn: { color: C.red, fontSize: 13, marginTop: 8 },
   pill: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4, marginTop: 6 },
@@ -259,21 +259,21 @@ const st = StyleSheet.create({
   dayHours: { color: C.ink, fontSize: 14, fontWeight: '700', marginTop: 2 },
   entry: { marginBottom: 10 },
   entryTitle: { color: C.ink, fontSize: 15, fontWeight: '700' },
-  hours: { color: C.navy, fontSize: 15, fontWeight: '800' },
+  hours: { color: C.dark, fontSize: 15, fontWeight: '800' },
   note: { color: C.ink, fontSize: 14, marginTop: 6 },
   remove: { color: C.red, fontSize: 14, fontWeight: '600', marginTop: 10 },
-  link: { color: C.blue, fontSize: 14, fontWeight: '700' },
+  link: { color: C.orangeText, fontSize: 14, fontWeight: '700' },
   label: { color: C.ink, fontSize: 13, fontWeight: '600', marginTop: 14, marginBottom: 6 },
   box: { height: 46, borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, justifyContent: 'center', backgroundColor: '#fff' },
   boxText: { color: C.ink, fontSize: 15 },
   pair: { flexDirection: 'row', gap: 10 },
   option: { borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, backgroundColor: '#fff' },
-  optionOn: { borderColor: C.blue, backgroundColor: C.tint },
+  optionOn: { borderColor: C.action, backgroundColor: C.tint },
   optionText: { color: C.ink, fontSize: 14 },
   optionSub: { color: C.muted, fontSize: 12, marginTop: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderRadius: radius.pill, borderWidth: 1, borderColor: C.line, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#fff' },
-  chipOn: { backgroundColor: C.blue, borderColor: C.blue },
+  chipOn: { backgroundColor: C.action, borderColor: C.action },
   chipText: { color: C.ink, fontSize: 14 },
   input: { borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: C.ink, fontSize: 15, backgroundColor: '#fff' },
 });

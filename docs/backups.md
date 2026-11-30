@@ -13,6 +13,15 @@ You can change the time and how long backups are kept under **Admin > Backups**,
 
 The backups are files named like `edubotics-one-2026-10-07-1700.dump`, in the `backups` folder inside the edubotics-one folder.
 
+## How much could be lost, and how long a restore takes
+
+- **Most you can lose:** everything entered since the last backup, so up to one working day with the 5 PM backup. Press **Back up now** before a big change or an update to bring that close to zero.
+- **If the office computer itself is lost:** only what is in the second folder or on a USB drive survives. Without one, everything is lost. Set up the second folder (below) and check it once a month.
+- **How long a restore takes:** about 10 to 15 minutes on the office computer for today's amount of data (stop the app, restore, start the app, check sign-in). On a new computer add the Docker setup, about an hour.
+- **Practise it:** once every three months, restore the newest backup into a spare copy (`docs/run-on-your-computer.md`) and open a few pages, so you know the backups work and how long it takes.
+
+When something goes wrong, `docs/incident-plan.md` says who decides on a restore and what to tell staff.
+
 ## Keep a copy off this computer
 
 A backup on the same computer won't help if the computer is stolen or its disk fails. Do one of these.

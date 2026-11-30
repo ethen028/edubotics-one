@@ -13,6 +13,7 @@ Orbit is the internal operations app for Edubotics Global (Kochi, Kerala): CRM, 
 | [docs/SECURITY.md](docs/SECURITY.md) | Rules every change must keep (permissions, files, secrets) |
 | [docs/TESTING.md](docs/TESTING.md) | Which checks to run and how to add tests |
 | [docs/convex.md](docs/convex.md) | The move to Convex: which modules live there, how sign-in and company checks work in Convex |
+| [docs/launch-checklist-2026-11.md](docs/launch-checklist-2026-11.md) | Launch checklist status, what Orbit keeps, and what is left for the owner; [docs/incident-plan.md](docs/incident-plan.md) for when something goes wrong |
 | [README.md](README.md) | Module list and how to run it |
 
 The long developer handover (every module, the data model, business rules, screenshots) is kept outside the repo in the handover pack: `HANDOVER.md` / "Orbit: Developer Handover". Ask the owner for it if you need more than these docs.

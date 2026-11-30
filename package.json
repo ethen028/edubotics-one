@@ -10,6 +10,7 @@
     "security:secrets": "node scripts/check-secrets.mjs",
     "security:dependencies": "node scripts/check-dependencies.mjs",
     "test": "tsx --test tests/*.test.ts",
+    "test:coverage": "node --import tsx --test --experimental-test-coverage --test-coverage-include=src/lib/invoices.ts --test-coverage-include=src/lib/credit-notes.ts --test-coverage-include=src/lib/payroll.ts --test-coverage-include=src/lib/commission-math.ts --test-coverage-include=src/lib/company-numbers.ts --test-coverage-lines=80 --test-coverage-branches=80 tests/*.test.ts",
     "test:smoke": "node --env-file=.env --import tsx scripts/smoke-test.ts",
     "test:workflows": "node --env-file=.env --import tsx scripts/hr-inventory-smoke.ts",
     "test:acceptance": "node --env-file=.env --import tsx scripts/acceptance-test.ts",

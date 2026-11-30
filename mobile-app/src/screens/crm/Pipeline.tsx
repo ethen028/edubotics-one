@@ -42,7 +42,7 @@ export function Pipeline({ token, open }: NativeProps) {
           {OPEN_STAGES.map((stage) => {
             const here = deals.filter((d) => d.stage === stage);
             return (
-              <View key={stage} style={[x.column, { backgroundColor: badge[STAGE[stage].tone].bg }]}>
+              <View key={stage} style={[x.column, { backgroundColor: C.grey }]}>
                 <Text style={[x.columnTitle, { color: badge[STAGE[stage].tone].fg }]}>{STAGE[stage].label} ({here.length})</Text>
                 <Text style={[x.columnSum, { color: badge[STAGE[stage].tone].fg }]}>{rupeesShort(sum(here))}</Text>
                 {here.length === 0 ? <Text style={x.columnEmpty}>No deals</Text> : here.map((d) => (
@@ -81,7 +81,7 @@ export function Pipeline({ token, open }: NativeProps) {
               <Row key={d.id} onPress={() => open(`/crm/deals/${d.id}`, d.title)} label={d.title}>
                 <View style={st.rowTop}>
                   <Text style={[st.ink, { flex: 1 }]} numberOfLines={1}>{d.title}</Text>
-                  <Text style={[st.ink, { color: C.navy }]}>{rupees(d.value)}</Text>
+                  <Text style={[st.ink, { color: C.dark }]}>{rupees(d.value)}</Text>
                 </View>
                 {d.organization ? <Text style={st.muted} numberOfLines={1}>{d.organization.name}</Text> : null}
                 <View style={[st.rowTop, { marginTop: 6 }]}>
@@ -110,5 +110,5 @@ const x = StyleSheet.create({
   columnSum: { fontSize: 12, fontWeight: '600', paddingHorizontal: 4, marginTop: -6, opacity: 0.85 },
   columnEmpty: { color: C.muted, fontSize: 13, paddingHorizontal: 4, paddingBottom: 6 },
   card: { backgroundColor: C.card, borderRadius: 10, borderWidth: 1, borderColor: C.line, padding: 12 },
-  value: { color: C.navy, fontSize: 17, fontWeight: '800', marginTop: 6 },
+  value: { color: C.dark, fontSize: 17, fontWeight: '800', marginTop: 6 },
 });

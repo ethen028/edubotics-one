@@ -21,7 +21,7 @@ export function More({ dashboard, menu, menuError, refreshing, onRefresh, onOpen
   const user = dashboard?.user;
 
   return (
-    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.blue} />}>
+    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.action} />}>
       {user && (
         <Pressable onPress={() => onOpen('/account', 'My account')} accessibilityRole="button">
           <Card style={st.me}>
@@ -42,7 +42,7 @@ export function More({ dashboard, menu, menuError, refreshing, onRefresh, onOpen
       {groups.map((g) => (
         <View key={g.title} style={st.group}>
           <View style={st.groupHead}>
-            <Icon name={g.icon} color={C.blue} size={16} />
+            <Icon name={g.icon} color={C.action} size={16} />
             <Text style={st.groupTitle}>{g.title}</Text>
           </View>
           <Card style={st.list}>
@@ -68,7 +68,7 @@ const st = StyleSheet.create({
   scroll: { padding: 16, paddingBottom: 28 },
   me: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: C.blue, fontWeight: '800', fontSize: 15 },
+  avatarText: { color: C.action, fontWeight: '800', fontSize: 15 },
   name: { color: C.ink, fontSize: 16, fontWeight: '700' },
   muted: { color: C.muted, fontSize: 14, marginTop: 2 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 46, paddingHorizontal: 12, backgroundColor: C.card, borderRadius: radius.button, borderWidth: 1, borderColor: C.line, marginBottom: 16 },

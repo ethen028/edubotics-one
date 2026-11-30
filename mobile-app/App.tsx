@@ -81,7 +81,7 @@ function Orbit() {
     await signOutHere();
   }
 
-  if (starting) return <View style={st.center}><ActivityIndicator size="large" color={C.blue} /></View>;
+  if (starting) return <View style={st.center}><ActivityIndicator size="large" color={C.action} /></View>;
   if (!token) {
     return (
       <SignIn onSignedIn={(t, mustChange) => {
@@ -145,12 +145,11 @@ function Orbit() {
           const on = tab === t.key && !opened;
           return (
             <Pressable key={t.key} onPress={() => { setStack([]); go(t.key); }} style={st.tab} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={t.label}>
-              {on && <View style={st.tabMark} />}
-              <View>
-                <Icon name={t.icon} color={on ? C.blue : C.muted} size={22} />
+              <View style={[st.tabPill, on && st.tabPillOn]}>
+                <Icon name={t.icon} color={on ? '#fff' : C.muted} size={21} />
                 {badge[t.key] ? <View style={st.tabBadge}><Badge n={badge[t.key]} /></View> : null}
               </View>
-              <Text style={[st.tabLabel, on && { color: C.blue }]}>{t.label}</Text>
+              <Text style={[st.tabLabel, on && st.tabLabelOn]}>{t.label}</Text>
             </Pressable>
           );
         })}
@@ -165,11 +164,14 @@ const st = StyleSheet.create({
   body: { flex: 1 },
   fill: { ...StyleSheet.absoluteFillObject },
   hidden: { display: 'none' },
-  tabHead: { height: 52, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, borderBottomWidth: 1, borderBottomColor: C.line },
-  tabTitle: { color: C.ink, fontSize: 17, fontWeight: '700' },
+  tabHead: { height: 52, alignItems: 'center', justifyContent: 'center', backgroundColor: C.page },
+  tabTitle: { color: C.ink, fontSize: 17, fontWeight: '800' },
   tabBar: { flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.line },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 56, gap: 3, paddingTop: 6 },
-  tabMark: { position: 'absolute', top: 0, width: 24, height: 3, borderRadius: 2, backgroundColor: C.orange },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 60, gap: 3, paddingTop: 8 },
+  // Dealwren's pill tabs: the open tab's icon sits in a near-black pill.
+  tabPill: { width: 52, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  tabPillOn: { backgroundColor: C.action },
   tabLabel: { color: C.muted, fontSize: 11, fontWeight: '600' },
-  tabBadge: { position: 'absolute', top: -6, right: -12 },
+  tabLabelOn: { color: C.ink, fontWeight: '800' },
+  tabBadge: { position: 'absolute', top: -6, right: -4 },
 });

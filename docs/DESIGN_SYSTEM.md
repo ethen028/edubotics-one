@@ -13,6 +13,10 @@ Orbit is styled in the **Bauhaus** manner (owner's choice, 30 Nov 2026): flat bl
 
 **Palette in one place.** `src/lib/brand.ts` (`BRAND`) holds the brand colours for code that can't read CSS: PDFs, emails, the link preview, the logo and the app icon. The page uses the matching tokens at the top of `src/app/globals.css`, dark mode in `src/app/theme-dark.css`. `tests/brand-colours.test.ts` fails if the two lists drift apart or if text on a brand colour drops below WCAG AA (4.5:1). Use the tokens and shared classes; don't put hex values in components.
 
+### Phone app
+
+The phone app (`mobile-app/`) has its own look since 30 Nov 2026, after the Dealwren dashboard the owner picked: warm grey page, borderless white cards with 22 px corners, near-black highlight cards, pill buttons and tabs (the open tab's icon in a black pill), big numbers, and the robot's orange as the one accent. It shares the orange and the icons with the web app. See `mobile-app/README.md` and `mobile-app/src/theme.ts`.
+
 ## Brand
 
 The company is Edubotics Global; the app is **Orbit** (a name for internal use only; ORBIT is a registered trade mark of another company in software, so don't use it on anything sold or published).

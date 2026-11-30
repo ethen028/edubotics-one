@@ -50,9 +50,9 @@ export function Leave({ token }: NativeProps) {
     ]);
   }
 
-  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.blue} /></View>;
+  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.action} /></View>;
   return (
-    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.blue} />}>
+    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.action} />}>
       {error ? <Text style={st.error}>{error}</Text> : null}
       {data && <>
         <Text style={st.section}>Balances for {data.year}</Text>
@@ -163,7 +163,7 @@ function AskLeave({ token, balances, today, onDone }: { token: string; balances:
       {Platform.OS === 'ios' && picking && <Button kind="secondary" label="Done" onPress={() => setPicking(null)} style={{ marginTop: 8 }} />}
       <View style={st.switchRow}>
         <Text style={st.switchText}>Half day</Text>
-        <Switch value={halfDay} onValueChange={setHalfDay} trackColor={{ true: C.blue, false: C.line }} thumbColor="#fff" />
+        <Switch value={halfDay} onValueChange={setHalfDay} trackColor={{ true: C.action, false: C.line }} thumbColor="#fff" />
       </View>
       <Text style={st.label}>Reason</Text>
       <TextInput value={reason} onChangeText={setReason} multiline style={[st.input, { minHeight: 80 }]} accessibilityLabel="Reason" textAlignVertical="top" />
@@ -182,7 +182,7 @@ const st = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 16 },
   balance: { width: '47%', flexGrow: 1, padding: 14 },
   balanceName: { color: C.muted, fontSize: 13, fontWeight: '600' },
-  balanceBig: { color: C.navy, fontSize: 26, fontWeight: '800', marginTop: 4 },
+  balanceBig: { color: C.dark, fontSize: 26, fontWeight: '800', marginTop: 4 },
   muted: { color: C.muted, fontSize: 13, marginTop: 2 },
   error: { color: C.red, fontSize: 14, marginVertical: 8 },
   request: { marginBottom: 10 },
@@ -198,7 +198,7 @@ const st = StyleSheet.create({
   label: { color: C.ink, fontSize: 13, fontWeight: '600', marginTop: 14, marginBottom: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderRadius: radius.pill, borderWidth: 1, borderColor: C.line, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#fff' },
-  chipOn: { backgroundColor: C.blue, borderColor: C.blue },
+  chipOn: { backgroundColor: C.action, borderColor: C.action },
   chipText: { color: C.ink, fontSize: 14 },
   dates: { flexDirection: 'row', gap: 10 },
   dateBox: { height: 46, borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, justifyContent: 'center', backgroundColor: '#fff' },

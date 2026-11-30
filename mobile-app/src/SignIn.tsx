@@ -71,7 +71,7 @@ const st = StyleSheet.create({
   scroll: { flexGrow: 1, justifyContent: 'center', padding: 20 },
   top: { alignItems: 'center', marginBottom: 20 },
   logo: { width: 150, height: 141 },
-  app: { color: C.navy, fontSize: 22, fontWeight: '800', marginTop: 10 },
+  app: { color: C.dark, fontSize: 22, fontWeight: '800', marginTop: 10 },
   card: { padding: 20 },
   h1: { color: C.ink, fontSize: 22, fontWeight: '800' },
   muted: { color: C.muted, fontSize: 14, lineHeight: 20, marginTop: 6 },

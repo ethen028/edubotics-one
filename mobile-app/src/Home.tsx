@@ -54,57 +54,59 @@ export function Home({ token, dashboard, dashboardError, menu, refreshing, onRef
 
   const name = dashboard?.user.name.split(/\s+/)[0] ?? '';
   return (
-    <ScrollView style={st.page} contentContainerStyle={st.scroll} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.blue} />}>
-      <View style={st.banner}>
-        <View style={st.bannerBar} />
-        <Text style={st.bannerSmall}>{menu?.company ?? 'Orbit'}</Text>
-        <Text style={st.bannerName}>{greeting()}{name ? `, ${name}` : ''}</Text>
-        {dashboard && <Text style={st.bannerDate}>{dateLabel(dashboard.date)}</Text>}
+    <ScrollView style={st.page} contentContainerStyle={st.scroll} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.action} />}>
+      {/* Dealwren-style header: greeting on the page, company and date underneath. */}
+      <View style={st.head}>
+        <Text style={st.hello}>{greeting()}{name ? `, ${name}` : ''}</Text>
+        <Text style={st.headSub}>{dashboard ? `${dateLabel(dashboard.date)} · ` : ''}{menu?.company ?? 'Orbit'}</Text>
       </View>
 
       {dashboard ? (
-        <Card style={st.block}>
+        <View style={[st.hero, open ? st.heroOn : st.heroOff]}>
           <View style={st.row}>
-            <View style={{ flex: 1 }}>
-              <Text style={st.cardTitle}>Today's attendance</Text>
-              <Text style={st.muted}>{open ? `Checked in at ${time(open.checkIn)}` : att?.sessions.length ? 'Checked out' : 'Not checked in yet'}</Text>
-            </View>
+            <Text style={[st.heroLabel, open && st.heroLabelOn]}>Today's attendance</Text>
             <View style={[st.pill, open ? st.pillOn : st.pillOff]}>
-              <Text style={[st.pillText, { color: open ? C.green : C.muted }]}>{open ? 'Working' : 'Off'}</Text>
+              <Text style={[st.pillText, { color: open ? C.ink : C.muted }]}>{open ? 'Working' : 'Off'}</Text>
             </View>
           </View>
-          <Text style={st.hours}>{worked.toFixed(1)} <Text style={st.hoursUnit}>hours today</Text></Text>
-          <Button label={open ? 'Check out' : 'Check in'} kind={open ? 'secondary' : 'primary'} busy={busy} onPress={() => attendance(open ? 'check-out' : 'check-in')} />
+          {/* The big number, with the decimal in a lighter shade, as on the reference. */}
+          <Text style={[st.hours, open && st.hoursOn]} accessibilityLabel={`${worked.toFixed(1)} hours today`}>
+            {Math.floor(worked)}<Text style={[st.hoursDec, open && st.hoursDecOn]}>.{worked.toFixed(1).split('.')[1]}</Text>
+            <Text style={[st.hoursUnit, open && st.hoursUnitOn]}>  hours today</Text>
+          </Text>
+          <Text style={[st.heroSub, open && st.heroSubOn]}>{open ? `Checked in at ${time(open.checkIn)}` : att?.sessions.length ? 'Checked out' : 'Not checked in yet'}</Text>
+          <Button label={open ? 'Check out' : 'Check in'} kind={open ? 'secondary' : 'primary'} busy={busy} onPress={() => attendance(open ? 'check-out' : 'check-in')} style={{ marginTop: 14 }} />
           {att && att.sessions.length > 0 && (
             <View style={st.sessions}>
               {att.sessions.map((x, i) => (
-                <Text key={x.id} style={st.session}>Session {i + 1}: {time(x.checkIn)} to {x.checkOut ? time(x.checkOut) : 'now'}</Text>
+                <Text key={x.id} style={[st.session, open && st.heroSubOn]}>Session {i + 1}: {time(x.checkIn)} to {x.checkOut ? time(x.checkOut) : 'now'}</Text>
               ))}
             </View>
           )}
-          {error ? <Text style={st.error}>{error}</Text> : null}
-        </Card>
+          {error ? <Text style={[st.error, open && { color: '#fff' }]}>{error}</Text> : null}
+        </View>
       ) : dashboardError ? (
         <Card style={st.block}><Text style={st.muted}>{dashboardError}</Text></Card>
       ) : null}
 
       {waiting.length > 0 && (
-        <Card style={st.block}>
-          <Text style={st.cardTitle}>Waiting on you</Text>
+        <View style={st.waitCard}>
+          <Text style={st.waitTitle}>Waiting on you</Text>
           {waiting.map((w) => (
             <Pressable key={w.href} onPress={() => onOpen(w.href, w.title)} style={({ pressed }) => [st.waitRow, pressed && { opacity: 0.7 }]} accessibilityRole="button">
-              <Text style={st.waitText}>{w.n} {w.label}</Text>
-              <Icon name="chevron" color={C.muted} size={18} />
+              <View style={st.waitCount}><Text style={st.waitCountText}>{w.n > 99 ? '99+' : w.n}</Text></View>
+              <Text style={st.waitText}>{w.label}</Text>
+              <Icon name="chevron" color={C.onDarkMuted} size={18} />
             </Pressable>
           ))}
-        </Card>
+        </View>
       )}
 
       <Text style={st.section}>Shortcuts</Text>
       <View style={st.grid}>
         {SHORTCUTS.filter((x) => pages.has(x.href)).map((x) => (
           <Pressable key={x.href} onPress={() => onOpen(x.href, x.label)} style={({ pressed }) => [st.tile, pressed && { opacity: 0.7 }]} accessibilityRole="button">
-            <View style={st.tileIcon}><Icon name={x.icon} color={C.blue} size={20} /></View>
+            <View style={st.tileIcon}><Icon name={x.icon} color={C.orangeText} size={20} /></View>
             <Text style={st.tileLabel}>{x.label}</Text>
           </Pressable>
         ))}
@@ -119,31 +121,45 @@ export function Home({ token, dashboard, dashboardError, menu, refreshing, onRef
 const st = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.page },
   scroll: { padding: 16, paddingBottom: 28 },
-  banner: { backgroundColor: C.navy, borderRadius: radius.card, padding: 18, overflow: 'hidden', marginBottom: 14 },
-  bannerBar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, backgroundColor: C.orange },
-  bannerSmall: { color: C.onNavyMuted, fontSize: 13, fontWeight: '600' },
-  bannerName: { color: '#fff', fontSize: 22, fontWeight: '800', marginTop: 4 },
-  bannerDate: { color: C.onNavyMuted, fontSize: 14, marginTop: 4 },
+  head: { marginBottom: 16, marginTop: 4 },
+  hello: { color: C.ink, fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
+  headSub: { color: C.muted, fontSize: 14, marginTop: 4 },
   block: { marginBottom: 14 },
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  cardTitle: { color: C.ink, fontSize: 16, fontWeight: '700' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   muted: { color: C.muted, fontSize: 14, marginTop: 4 },
-  pill: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  pillOn: { backgroundColor: C.greenSoft },
+  // Attendance card: white while off, the orange accent tile while you're working (white only on the big number).
+  hero: { borderRadius: radius.card, padding: 18, marginBottom: 14 },
+  heroOff: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  heroOn: { backgroundColor: C.orange },
+  heroLabel: { color: C.ink, fontSize: 15, fontWeight: '700' },
+  heroLabelOn: { color: C.ink },
+  heroSub: { color: C.muted, fontSize: 14 },
+  heroSubOn: { color: C.ink },
+  pill: { borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5 },
+  pillOn: { backgroundColor: '#fff' },
   pillOff: { backgroundColor: C.grey },
-  pillText: { fontSize: 12, fontWeight: '700' },
-  hours: { color: C.navy, fontSize: 30, fontWeight: '800', marginTop: 12, marginBottom: 12 },
-  hoursUnit: { color: C.muted, fontSize: 14, fontWeight: '600' },
+  pillText: { fontSize: 12, fontWeight: '800' },
+  hours: { color: C.ink, fontSize: 52, fontWeight: '800', letterSpacing: -1.5, marginTop: 10, marginBottom: 2 },
+  hoursOn: { color: '#fff' },
+  hoursDec: { color: '#a8a59e' },
+  hoursDecOn: { color: '#fde0cc' },
+  hoursUnit: { color: C.muted, fontSize: 15, fontWeight: '600', letterSpacing: 0 },
+  hoursUnitOn: { color: C.ink },
   sessions: { marginTop: 12, gap: 4 },
   session: { color: C.muted, fontSize: 13 },
   error: { color: C.red, fontSize: 14, marginTop: 10 },
-  waitRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, borderTopWidth: 1, borderTopColor: C.line, marginTop: 8 },
-  waitText: { color: C.ink, fontSize: 15, fontWeight: '600' },
-  section: { color: C.ink, fontSize: 16, fontWeight: '700', marginBottom: 10, marginTop: 4 },
+  // Waiting on you: the near-black highlight card.
+  waitCard: { backgroundColor: C.dark, borderRadius: radius.card, padding: 18, marginBottom: 14 },
+  waitTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 4 },
+  waitRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, borderTopWidth: 1, borderTopColor: '#2a2a2a', marginTop: 6 },
+  waitCount: { minWidth: 34, height: 26, borderRadius: 13, paddingHorizontal: 8, backgroundColor: C.orange, alignItems: 'center', justifyContent: 'center' },
+  waitCountText: { color: C.ink, fontSize: 13, fontWeight: '800' },
+  waitText: { flex: 1, color: '#fff', fontSize: 15, fontWeight: '600' },
+  section: { color: C.ink, fontSize: 17, fontWeight: '800', marginBottom: 10, marginTop: 6 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  tile: { width: '31%', flexGrow: 1, minHeight: 84, backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, padding: 12, justifyContent: 'space-between' },
-  tileIcon: { width: 34, height: 34, borderRadius: 9, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
-  tileLabel: { color: C.ink, fontSize: 13, fontWeight: '600', marginTop: 8 },
+  tile: { width: '31%', flexGrow: 1, minHeight: 92, backgroundColor: C.card, borderRadius: radius.card, padding: 14, justifyContent: 'space-between' },
+  tileIcon: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
+  tileLabel: { color: C.ink, fontSize: 13, fontWeight: '700', marginTop: 8 },
   note: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 },
   noteText: { color: C.muted, fontSize: 14 },
 });
