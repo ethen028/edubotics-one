@@ -46,7 +46,7 @@ export function DealPage({ token, path, open, changed }: NativeProps) {
           const done = deal.stage === 'WON' || (at >= 0 && i <= at);
           return (
             <View key={s} style={x.step}>
-              <View style={[x.bar, done && { backgroundColor: deal.stage === 'WON' ? C.green : C.blue }, deal.stage === 'LOST' && { backgroundColor: C.line }]} />
+              <View style={[x.bar, done && { backgroundColor: deal.stage === 'WON' ? C.green : C.action }, deal.stage === 'LOST' && { backgroundColor: C.line }]} />
               <Text style={[x.stepText, s === deal.stage && { color: C.ink, fontWeight: '700' }]}>{STAGE[s].label}</Text>
             </View>
           );

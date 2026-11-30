@@ -45,7 +45,7 @@ export function InstitutionPage({ token, path, open }: NativeProps) {
           <Row key={d.id} onPress={() => open(`/crm/deals/${d.id}`, d.title)} label={d.title}>
             <View style={st.rowTop}>
               <Text style={[st.ink, { flex: 1 }]} numberOfLines={1}>{d.title}</Text>
-              <Text style={[st.ink, { color: C.navy }]}>{rupeesShort(d.value)}</Text>
+              <Text style={[st.ink, { color: C.dark }]}>{rupeesShort(d.value)}</Text>
             </View>
             <View style={{ marginTop: 6 }}><Pill {...STAGE[d.stage]} /></View>
           </Row>

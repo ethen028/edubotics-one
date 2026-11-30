@@ -45,7 +45,7 @@ const badgeColors: Record<string, string> = {
 
 export function Badge({ children, color = "gray" }: { children: ReactNode; color?: keyof typeof badgeColors }) {
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${badgeColors[color]}`}>
+    <span className={`inline-flex rounded-none px-2 py-0.5 text-xs font-medium whitespace-nowrap ${badgeColors[color]}`}>
       {children}
     </span>
   );

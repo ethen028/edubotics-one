@@ -47,6 +47,8 @@ jobs:
       - run: npm run db:deploy
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      # Every test, plus a floor of 80% lines and branches on the money and numbering code (invoices, credit
+      # notes, payroll, commission, document numbers). Launch checklist, section 4.
+      - run: npm run test:coverage
       - run: npm run test:security
       - run: npm run build

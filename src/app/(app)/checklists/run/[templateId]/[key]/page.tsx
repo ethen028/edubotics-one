@@ -136,6 +136,8 @@ export default async function ChecklistRunPage({ params, searchParams }: PagePro
                         <img
                           src={`/api/checklists/photos/${tick.photo.id}`}
                           alt={`Photo for ${item.label}`}
+                          loading="lazy"
+                          decoding="async"
                           className="h-24 w-24 rounded-lg border border-slate-200 object-cover"
                         />
                       </a>

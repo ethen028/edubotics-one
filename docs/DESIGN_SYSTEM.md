@@ -1,8 +1,21 @@
 # Design system
 
-Orbit should feel calm and flat: one blue accent on a pale blue-grey page with white cards and a deep blue-navy menu, so the numbers and the next action stand out. The layout (icon rail, flat number cards, pill buttons, frosted top bar) was the owner's choice in October 2026 (PRs #36 and #38). The colours follow the Edubotics robot logo the owner sent on 2 Nov 2026, which replaced the teal brand of PR #50.
+Orbit is styled in the **Bauhaus** manner (owner's choice, 30 Nov 2026): flat blocks of primary colour, square corners, strong ink rules, a geometric typeface for titles and numbers, and circle / square / triangle marks, on a warm paper page. The primary colours are the Edubotics robot logo's own (2 Nov 2026): the wordmark blue, the deep navy and the robot orange, with one Bauhaus yellow added for shapes. The layout is unchanged from October 2026 (icon rail, section panel, number cards, top bar; PRs #36, #38, #57); the Bauhaus pass replaced the rounded pills, soft shadows and frosted glass of the "liquid" layer.
+
+### Bauhaus in one list
+
+- **Square corners.** The Tailwind radius tokens are 0, so `rounded-lg`, `rounded-2xl` and the rest are square. `rounded-full` is kept for true circles only: avatars, dots, the switch knob, round icon buttons.
+- **Ink rules.** Cards, the top bar, the menu panel, inputs and secondary buttons have a 1.5 to 2 px near-black border (`border-rule`, `--color-rule`); table heads sit on a 2 px ink rule; table cards carry a 5 px navy top band.
+- **Flat.** No soft shadows, glass, glow or decorative gradients. Things that float over the page (menus, the find box, toasts) and clickable cards on hover get a hard offset block (`--shadow-md` to `--shadow-2xl`, 4 to 8 px of ink).
+- **Shapes.** Number cards carry a small mark that cycles circle (orange), square (blue), triangle (yellow), half circle (ink); the navy accent tile has a yellow circle. Banners (`.hero-card`) and the sign-in panel carry a composition on their right edge: a large orange circle, a yellow square and a small blue square, kept clear of text. Page titles have a short blue-orange-yellow stripe under them.
+- **Blocks for state.** The open menu section is a yellow square with an orange tab; the open page tab is a navy block with a yellow dot; "waiting on you" chips are yellow blocks with ink text; a secondary button turns yellow when pointed at.
+- **Type.** Jost (geometric, after the Bauhaus faces) for titles, numbers, labels, buttons and tab names; Plus Jakarta Sans for reading text.
 
 **Palette in one place.** `src/lib/brand.ts` (`BRAND`) holds the brand colours for code that can't read CSS: PDFs, emails, the link preview, the logo and the app icon. The page uses the matching tokens at the top of `src/app/globals.css`, dark mode in `src/app/theme-dark.css`. `tests/brand-colours.test.ts` fails if the two lists drift apart or if text on a brand colour drops below WCAG AA (4.5:1). Use the tokens and shared classes; don't put hex values in components.
+
+### Phone app
+
+The phone app (`mobile-app/`) has its own look since 30 Nov 2026, after the Dealwren dashboard the owner picked: warm grey page, borderless white cards with 22 px corners, near-black highlight cards, pill buttons and tabs (the open tab's icon in a black pill), big numbers, and the robot's orange as the one accent. It shares the orange and the icons with the web app. See `mobile-app/README.md` and `mobile-app/src/theme.ts`.
 
 ## Brand
 
@@ -33,9 +46,11 @@ Sampled from the 2 Nov 2026 logo:
 | Face light blue | `#1D7EC2` | `brand-500` / `BRAND.blueLight`: focus borders and accents. 4.4:1 with white, so never behind text |
 | Deep blue-navy | `#0F2D57` | `--color-navy` / `BRAND.navy`: menu rail, banners, sign-in panel, first number card, app icon tile, email header, ID card band. White on it is 13.7:1 |
 | Dark blue | `#1D4F93` | `brand-800`: button hover, menu flyout |
+| Bauhaus yellow | `#F4B61A` | `--color-sun` / `BRAND.sun`: shapes and blocks only (open menu section, waiting chips, the hover of secondary buttons, the triangle mark). Ink text on it (9.9:1), never white |
+| Ink | `#16191F` | `slate-900`, `--color-rule` / `BRAND.ink`: main text and the strong rules round cards, tables and buttons |
 | Robot orange | `#EE6C23` | `--color-spark` / `BRAND.orange` (the logo runs `#E96324` to `#F07922`): the short bar on number cards, the mark beside the open menu page, the dot on the open tab, the short bar under page titles, the top edge of table cards, today's dot in the mini calendar, the ring round today's square in the attendance chart, the email rule, the ID card rule. Small marks only: 3.2:1 on white, so never text or a button |
 | Blue-grey text | `#4A5B71` | `slate-500` / `BRAND.muted`: secondary text (6.5:1 on the page) |
-| Page | `#F4F7FB` | `--page-bg` / `BRAND.page` |
+| Page (paper) | `#F5F2EA` | `--page-bg` / `BRAND.page` |
 | Logo grey | `#3E3E3F` | The tagline in the colour logo only |
 
 App tokens (light):
@@ -47,27 +62,28 @@ App tokens (light):
 | `--color-spark` | `#ee6c23` | Small orange marks (see above) |
 | `--color-mint` | `#e2edf9` | Selected menu item and chip background (pale blue) |
 | `--color-ink` | `#173d73` | Text on pale blue (9.6:1) |
-| `slate-900` | `#14233a` | Main text |
+| `slate-900` / `--color-rule` | `#16191f` | Main text and strong rules |
+| `--color-sun` | `#f4b61a` | Bauhaus yellow, shapes and blocks only |
 | `slate-500` / `slate-400` | `#4a5b71` / `#56677d` | Secondary and helper text (both pass 4.5:1 on the page) |
-| `--page-bg` | `#f4f7fb` | Page background |
+| `--page-bg` | `#f5f2ea` | Page background (warm paper) |
 | `--color-surface` | `#fff` | Cards, menus, inputs |
-| `--line` / `slate-200` | `#dce4ee` | Borders |
-| `--tint-2` … `--tint-4` | `#e9f1fb`, `#e8f5fb`, `#fff1e6` | Number card fills: pale blue, pale sky, sand |
+| `--line` | `#ddd7ca` | Soft dividers between table rows and inside cards |
+| `--tint-2` … `--tint-4` | `#e6eef9`, `#fdf3d6`, `#fde8da` | Flat fills: pale blue, pale yellow, pale orange |
 
 Status colours come from `<Badge color>`: gray, blue, green, amber, red, purple. **Amber** means waiting on someone, **red** means overdue or blocked, **green** means done or paid; purple is kept for "in review". Don't use colour alone; the badge always has a word.
 
-Dark mode (Light / Dark / System per person, `User.theme`) swaps the scales underneath: greys flip (with a slight blue tint), tints darken, link blue lightens to `#8cc0ef` (9.0:1 on cards), the button blue stays `#2563ae` with white text, and the wordmark turns white. The robot head keeps its colours. Pages need no `dark:` classes. Printed pages and PDFs are always light.
+Dark mode (Light / Dark / System per person, `User.theme`) swaps the scales underneath, with a near-black page (`#101216`), dark grey cards (`#191c22`) and paper-coloured rules (`#cfc9bc`): greys flip (with a slight blue tint), tints darken, link blue lightens to `#8cc0ef` (9.0:1 on cards), the button blue stays `#2563ae` with white text, and the wordmark turns white. The robot head keeps its colours. Pages need no `dark:` classes. Printed pages and PDFs are always light.
 
 ## Type
 
-Plus Jakarta Sans everywhere (`next/font` in `src/app/layout.tsx`, `--font-sans` and `--font-display`). Page titles `text-2xl font-bold`; section headings `text-base`/`text-lg font-semibold`; body `text-sm`; helper text `text-xs text-slate-500`. Money uses `formatINR` (₹ with Indian grouping, 1,25,000).
+Plus Jakarta Sans for reading text (`--font-sans`) and Jost for titles, numbers, labels, buttons and tab names (`--font-display`), both from `next/font` in `src/app/layout.tsx`. Page titles `text-2xl font-bold`; section headings `text-base`/`text-lg font-semibold`; body `text-sm`; helper text `text-xs text-slate-500`. Money uses `formatINR` (₹ with Indian grouping, 1,25,000).
 
 ## Shape, space and motion
 
-- Radii: cards 20 px (`.card`), banners 24 px, inputs 12 px, buttons and chips fully round.
+- Corners: square everywhere (radius tokens are 0). Circles only where something is a circle.
 - Spacing: Tailwind's 4 px scale. Card padding `p-5`; gaps between cards `gap-4`; page header `mb-6`.
-- Depth: one soft shadow on cards. Frosted glass only on things that float (top bar, dropdowns, dialogs).
-- Motion: short (150 ms, 260 ms for the tab pill) with one easing, `cubic-bezier(0.22, 1, 0.36, 1)`. Only things that move with purpose: the tab pill gliding to the open tab, a switch's knob, a fold-out's chevron turning, saved messages sliding in. Everything stops under `prefers-reduced-motion`.
+- Depth: none on cards. Floating things get a hard offset ink block; clickable cards lift onto one when pointed at.
+- Motion: short (150 ms, 260 ms for the tab block) with one easing, `cubic-bezier(0.22, 1, 0.36, 1)`. Only things that move with purpose: the tab pill gliding to the open tab, a switch's knob, a fold-out's chevron turning, saved messages sliding in. Everything stops under `prefers-reduced-motion`.
 
 ## Components
 
@@ -89,7 +105,7 @@ Use these before writing new markup:
 | A section that folds away | `<details>` + `<summary>`; the chevron comes by itself. Add `list-none` to a summary styled as a button to leave it out |
 | Days over months, shaded by amount | The attendance chart (`src/components/attendance-chart.tsx`, `.heat-*` classes): one blue, deeper means more, leave and days off outlined, a word for every square on hover |
 
-CSS classes: `.card`, `.input`, `.label`, `.btn-primary` (solid blue), `.btn-secondary` (soft grey, no border), `.btn-danger`, `.btn-sm`, `.table`, `.link`, `.hero-card`, `.switch`.
+CSS classes: `.card`, `.input`, `.label`, `.btn-primary` (solid blue block, navy on hover), `.btn-secondary` (white with an ink border, yellow on hover), `.btn-danger`, `.btn-sm`, `.table`, `.link`, `.hero-card`, `.switch`.
 
 Behaviour of the shared pieces (Nov 2026, ideas taken from uiarc.dev, spaceui.one, useplanes.com, skecher-ui.com and componentry.dev; no code or assets copied):
 
@@ -106,7 +122,7 @@ Behaviour of the shared pieces (Nov 2026, ideas taken from uiarc.dev, spaceui.on
 
 ## Rules
 
-- One accent colour. No new hues, rainbow charts or decorative gradients.
+- The Bauhaus primaries only: blue, navy, orange, yellow (shapes), ink. Blue stays the one colour for actions and links. No new hues, rainbow charts, soft shadows, glass or decorative gradients.
 - No emoji or illustrations in the interface.
 - Every interactive element has a visible focus ring; the active menu item has `aria-current`; form errors use `role="alert"`.
 - Words are for office staff in Kerala: short, plain English, Indian formats (DD MMM YYYY, ₹, lakh grouping, financial year April to March).

@@ -31,7 +31,7 @@ export function Leads({ token, open }: NativeProps) {
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <View style={{ flex: 1 }}><SearchBox value={find} onChange={setFind} placeholder="Find a lead" /></View>
         <Pressable onPress={() => setAdding(true)} accessibilityRole="button" accessibilityLabel="Add a lead"
-          style={({ pressed }) => [{ width: 48, height: 48, borderRadius: radius.button, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.85 }]}>
+          style={({ pressed }) => [{ width: 48, height: 48, borderRadius: radius.button, backgroundColor: C.action, alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.85 }]}>
           <Icon name="plus" color="#fff" size={22} />
         </Pressable>
       </View>

@@ -58,9 +58,8 @@ test("the phone app's icons and colours are the web app's", async () => {
   for (const [, name, d] of pairs) assert.ok(web.includes(`\n  ${name}: ${d},`), `phone icon ${name} differs from the web icon`);
   const { BRAND } = await import("../src/lib/brand");
   const theme = readFileSync("mobile-app/src/theme.ts", "utf8");
-  for (const key of ["blue", "navy", "orange", "page", "line", "ink", "muted", "tint", "onNavyMuted"] as const) {
-    assert.match(theme, new RegExp(`\\b${key}: '${BRAND[key]}'`), `phone colour ${key} should be ${BRAND[key]}`);
-  }
+  // Since 30 Nov 2026 each app has its own look (web: Bauhaus; phone: Dealwren). They share the robot's orange.
+  assert.match(theme, new RegExp(`\\borange: '${BRAND.orange}'`), `phone orange should be ${BRAND.orange}`);
 });
 
 test("the phone's leave routes use the same rules as the web form", () => {

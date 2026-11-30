@@ -66,7 +66,7 @@ eas build --platform android --profile preview     # an .apk to share by link
 
 ## Look
 
-Colours come from the web app's `src/lib/brand.ts` (`src/theme.ts`), icons from `src/components/icons.tsx` (`src/icon-paths.ts`), and the logo from `public/brand`. `tests/mobile-app.test.ts` in the web app fails if they drift apart. The app icon and splash are in `assets/`.
+The phone app has its own look, after the Dealwren sales dashboard the owner picked on 30 Nov 2026: a warm grey page, borderless white cards with big rounded corners, near-black highlight cards, pill buttons and pill tabs, big numbers, and the robot's orange as the one accent (`src/theme.ts`). White text never sits on the orange except on big numbers; small orange text uses `orangeText`. Icons come from `src/components/icons.tsx` (`src/icon-paths.ts`) and the logo from `public/brand`. `tests/mobile-app.test.ts` in the web app fails if the icons or the orange drift from the web app. The app icon and splash are in `assets/`.
 
 ## Adding a phone screen for a module
 

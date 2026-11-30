@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Jost, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { getCurrentUser } from "@/lib/auth";
 import { publicOrigin } from "@/lib/public-site";
@@ -8,6 +8,12 @@ import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
+  subsets: ["latin"],
+});
+
+// Titles, numbers and labels in the Bauhaus look (docs/DESIGN_SYSTEM.md).
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
 });
 
@@ -28,7 +34,7 @@ const WATCH_DEVICE = `(function(){var m=matchMedia("(prefers-color-scheme: dark)
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const theme = (await getCurrentUser())?.theme ?? "LIGHT";
   return (
-    <html lang="en" data-theme={theme} className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-theme={theme} className={`${jakarta.variable} ${jost.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full font-sans">
         <a href="#main-content" className="skip-link">
           Skip to content

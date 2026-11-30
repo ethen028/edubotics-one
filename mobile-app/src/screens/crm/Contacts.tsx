@@ -28,7 +28,7 @@ export function Contacts({ token, open }: NativeProps) {
               {c.designation ? <Text style={st.muted} numberOfLines={1}>{c.designation}</Text> : null}
               {c.organization ? (
                 <Pressable onPress={() => open(`/crm/organizations/${c.organization!.id}`, c.organization!.name)} accessibilityRole="link" hitSlop={6}>
-                  <Text style={[st.muted, { color: C.blue, fontWeight: '600' }]} numberOfLines={1}>{c.organization.name}</Text>
+                  <Text style={[st.muted, { color: C.orangeText, fontWeight: '600' }]} numberOfLines={1}>{c.organization.name}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -50,13 +50,13 @@ const initials = (name: string) => name.replace(/^(Dr|Mr|Ms|Mrs|Sr|Prof)\.?\s+/i
 function IconButton({ icon, label, onPress }: { icon: string; label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={4} style={({ pressed }) => [x.icon, pressed && { backgroundColor: C.grey }]}>
-      <Icon name={icon} color={C.blue} size={18} />
+      <Icon name={icon} color={C.action} size={18} />
     </Pressable>
   );
 }
 
 const x = StyleSheet.create({
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: C.blue, fontWeight: '800', fontSize: 14 },
+  avatarText: { color: C.action, fontWeight: '800', fontSize: 14 },
   icon: { width: 44, height: 44, borderRadius: radius.button, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
 });

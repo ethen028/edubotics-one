@@ -43,7 +43,7 @@ export const ACTIVITY: Record<ActivityType, { label: string; icon: string }> = {
 /** The round icon at the start of a lead or institution row: a school, another kind of institution, or a person. */
 export const orgIcon = (type: OrgType | null) => (type === 'SCHOOL' ? 'school' : type ? 'building' : 'user');
 export function RoundIcon({ name }: { name: string }) {
-  return <View style={st.roundIcon}><Icon name={name} color={C.blue} size={20} /></View>;
+  return <View style={st.roundIcon}><Icon name={name} color={C.orangeText} size={20} /></View>;
 }
 
 /** Two to four side-by-side tabs inside a screen (Overview / People / Deals, Board / List). */
@@ -121,7 +121,7 @@ export function Screen({ children, refreshing, onRefresh, header }: { children: 
     <View style={st.page}>
       {header ? <View style={st.stickyHead}>{header}</View> : null}
       <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled"
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.blue} />}>
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.action} />}>
         {CRM_IS_SAMPLE ? <SampleNote /> : null}
         {children}
       </ScrollView>
@@ -175,7 +175,7 @@ function ToastHost() {
   return (
     <View style={st.toastWrap} pointerEvents="box-none">
       <View style={[st.toast, message.tone === 'error' && st.toastError]} accessibilityLiveRegion="polite" accessibilityRole="alert">
-        <Icon name={message.tone === 'error' ? 'flag' : 'check'} color={C.onNavyMuted} size={18} />
+        <Icon name={message.tone === 'error' ? 'flag' : 'check'} color={C.onDarkMuted} size={18} />
         <Text style={st.toastText}>{message.text}</Text>
         {message.action ? (
           <Pressable onPress={() => { setMessage(null); void message.action!.run(); }} accessibilityRole="button" accessibilityLabel={message.action.label} hitSlop={10} style={st.toastButton}>
@@ -231,7 +231,7 @@ export function NextStep({ token, activities, onChanged }: { token: string; acti
         <Text style={[st.nextWhen, late && { color: C.red }]}>{late ? 'Overdue · ' : ''}{dayLabel(next.dueAt!)}, {timeLabel(next.dueAt!)}</Text>
       </View>
       <View style={[st.rowTop, { justifyContent: 'flex-start', gap: 10, marginTop: 8 }]}>
-        <View style={st.actIcon}><Icon name={ACTIVITY[next.type].icon} color={C.blue} size={16} /></View>
+        <View style={st.actIcon}><Icon name={ACTIVITY[next.type].icon} color={C.orangeText} size={16} /></View>
         <Text style={[st.actTitle, { flex: 1 }]}>{next.subject}</Text>
       </View>
       <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
@@ -336,7 +336,7 @@ export function Reach({ phone, email }: { phone?: string | null; email?: string 
       {ways.map((w) => (
         <Pressable key={w.label} onPress={() => void Linking.openURL(w.url)} accessibilityRole="button" accessibilityLabel={w.label}
           style={({ pressed }) => [st.reachButton, pressed && st.rowPressed]}>
-          <Icon name={w.icon} color={C.blue} size={18} />
+          <Icon name={w.icon} color={C.action} size={18} />
           <Text style={st.reachText}>{w.label}</Text>
         </Pressable>
       ))}
@@ -365,7 +365,7 @@ export function ActivityLine({ a, onPress, onDone, onSnooze, showAbout = true }:
   const about = [a.lead?.name, a.organization?.name, a.deal?.title].filter(Boolean).join(' · ');
   return (
     <View style={st.act}>
-      <View style={[st.actIcon, a.done && { backgroundColor: C.grey }]}><Icon name={ACTIVITY[a.type].icon} color={a.done ? C.muted : C.blue} size={16} /></View>
+      <View style={[st.actIcon, a.done && { backgroundColor: C.grey }]}><Icon name={ACTIVITY[a.type].icon} color={a.done ? C.muted : C.action} size={16} /></View>
       <Pressable style={{ flex: 1, minWidth: 0 }} onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} accessibilityHint={onPress ? 'Opens what it is about' : undefined}>
         <Text style={[st.actTitle, a.done && st.actDone]}>{a.subject}</Text>
         {showAbout && about ? <Text style={st.muted} numberOfLines={1}>{about}</Text> : null}
@@ -461,7 +461,7 @@ export const st = StyleSheet.create({
   chipsWrap: { flexGrow: 0, marginBottom: 12 },
   chips: { gap: 8 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: C.line, backgroundColor: C.card, justifyContent: 'center' },
-  chipOn: { backgroundColor: C.blue, borderColor: C.blue },
+  chipOn: { backgroundColor: C.action, borderColor: C.action },
   chipText: { color: C.ink, fontSize: 13, fontWeight: '600' },
   chipTextOn: { color: '#fff' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 8 },
@@ -472,15 +472,15 @@ export const st = StyleSheet.create({
   sectionTitle: { color: C.ink, fontSize: 15, fontWeight: '700' },
   sectionCount: { color: C.muted, fontWeight: '600' },
   empty: { backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, padding: 16, alignItems: 'center' },
-  hero: { backgroundColor: C.navy, borderRadius: radius.card, padding: 18, paddingLeft: 20, overflow: 'hidden', marginBottom: 12 },
+  hero: { backgroundColor: C.dark, borderRadius: radius.card, padding: 18, paddingLeft: 20, overflow: 'hidden', marginBottom: 12 },
   heroBar: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, backgroundColor: C.orange },
-  heroKicker: { color: C.onNavyMuted, fontSize: 13, fontWeight: '600' },
+  heroKicker: { color: C.onDarkMuted, fontSize: 13, fontWeight: '600' },
   heroTitle: { color: '#fff', fontSize: 21, fontWeight: '800', marginTop: 3 },
-  heroLine: { color: C.onNavyMuted, fontSize: 14, marginTop: 4 },
+  heroLine: { color: C.onDarkMuted, fontSize: 14, marginTop: 4 },
   heroPills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
   reach: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   reachButton: { flex: 1, minHeight: 48, borderRadius: radius.button, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  reachText: { color: C.blue, fontSize: 12, fontWeight: '700' },
+  reachText: { color: C.orangeText, fontSize: 12, fontWeight: '700' },
   facts: { backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, marginBottom: 14 },
   fact: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 11 },
   factLine: { borderTopWidth: 1, borderTopColor: C.line },
@@ -492,24 +492,24 @@ export const st = StyleSheet.create({
   actDone: { color: C.muted, textDecorationLine: 'line-through' },
   actWhen: { color: C.muted, fontSize: 12, marginTop: 3 },
   doneButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', backgroundColor: C.greenSoft },
-  link: { color: C.blue, fontSize: 14, fontWeight: '600' },
+  link: { color: C.orangeText, fontSize: 14, fontWeight: '600' },
   roundIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.tint, alignItems: 'center', justifyContent: 'center' },
-  segments: { flexDirection: 'row', backgroundColor: C.grey, borderRadius: radius.button, padding: 4, marginBottom: 14 },
-  segment: { flex: 1, minHeight: 38, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
-  segmentOn: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  segments: { flexDirection: 'row', backgroundColor: C.card, borderRadius: radius.button, padding: 4, marginBottom: 14 },
+  segment: { flex: 1, minHeight: 38, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  segmentOn: { backgroundColor: C.action },
   segmentText: { color: C.muted, fontSize: 13, fontWeight: '600' },
-  segmentTextOn: { color: C.blue, fontWeight: '700' },
+  segmentTextOn: { color: '#fff', fontWeight: '800' },
   stickyHead: { paddingHorizontal: 16, paddingTop: 12, backgroundColor: C.page, borderBottomWidth: 1, borderBottomColor: C.line },
   skeleton: { backgroundColor: C.line, borderRadius: 6 },
   toastWrap: { position: 'absolute', left: 12, right: 12, bottom: 16, alignItems: 'center' },
-  toast: { width: '100%', maxWidth: 480, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.navy, borderRadius: radius.button, paddingLeft: 14, paddingRight: 6, minHeight: 50 },
+  toast: { width: '100%', maxWidth: 480, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.dark, borderRadius: radius.button, paddingLeft: 14, paddingRight: 6, minHeight: 50 },
   toastError: { backgroundColor: C.red },
   toastText: { flex: 1, color: '#fff', fontSize: 14, fontWeight: '600', paddingVertical: 12 },
   toastButton: { minHeight: 40, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 8 },
   toastAction: { color: '#fff', fontSize: 14, fontWeight: '800', textDecorationLine: 'underline' },
-  next: { backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, borderLeftWidth: 4, borderLeftColor: C.blue, padding: 14, marginBottom: 14 },
+  next: { backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, borderLeftWidth: 4, borderLeftColor: C.orange, padding: 14, marginBottom: 14 },
   nextEmpty: { borderLeftColor: C.line },
-  nextKicker: { color: C.blue, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
+  nextKicker: { color: C.orangeText, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   nextWhen: { color: C.muted, fontSize: 13, fontWeight: '600' },
   snoozeButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card },
   form: { backgroundColor: C.card, borderRadius: radius.card, borderWidth: 1, borderColor: C.line, padding: 14, paddingBottom: 14, marginBottom: 14, overflow: 'hidden' },

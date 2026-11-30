@@ -1,4 +1,5 @@
 import { requireUser, isBackupAdmin } from "@/lib/auth";
+import { WebVitals } from "@/components/web-vitals";
 import { loadNavCounts } from "@/lib/nav-counts";
 import { allCompanies, currentCompany } from "@/lib/company";
 import { CompanySwitcher } from "@/components/company-switcher";
@@ -131,6 +132,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         <BackToTop />
         <OfflineNote />
         <FlashNotice initial={flashed} />
+        <WebVitals />
       </main>
     </div>
   );

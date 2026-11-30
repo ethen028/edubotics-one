@@ -3,6 +3,7 @@
  * blue face and blue EDUBOTICS wordmark). This is the one list for code that can't read CSS: PDFs,
  * emails, the link preview and the logo. The page itself uses the matching tokens at the top of
  * src/app/globals.css; tests/brand-colours.test.ts keeps the two in step and checks text contrast.
+ * The Bauhaus look (30 Nov 2026) keeps the blue, navy and orange, adds the yellow and moves to a paper page.
  */
 export const BRAND = {
   /** The wordmark blue. Buttons, links, PDF headings. White on it is 6.0:1. */
@@ -13,12 +14,14 @@ export const BRAND = {
   navy: "#0f2d57",
   /** The robot's orange, for small marks only (bars, dots, rules). 3.2:1 on white, so never text. */
   orange: "#ee6c23",
-  /** Page background, a pale blue-grey. */
-  page: "#f4f7fb",
-  /** Borders and rules. */
-  line: "#dce4ee",
-  /** Main text. */
-  ink: "#14233a",
+  /** Page background: warm paper, from the Bauhaus look (30 Nov 2026). */
+  page: "#f5f2ea",
+  /** Soft borders and dividers. */
+  line: "#ddd7ca",
+  /** Main text, and the strong black rule round cards and tables. */
+  ink: "#16191f",
+  /** Bauhaus yellow, for shapes and blocks only (ink text on it, never white). */
+  sun: "#f4b61a",
   /** Secondary text. 6.5:1 on the page. */
   muted: "#4a5b71",
   /** Pale blue for selected rows and soft table heads. */

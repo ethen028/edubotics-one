@@ -44,9 +44,9 @@ export function Work({ token, open, changed }: NativeProps) {
     finally { setSaving(''); }
   }
 
-  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.blue} /></View>;
+  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.action} /></View>;
   return (
-    <ScrollView style={st.page} contentContainerStyle={st.scroll} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.blue} />}>
+    <ScrollView style={st.page} contentContainerStyle={st.scroll} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.action} />}>
       {error ? <Text style={st.error}>{error}</Text> : null}
       <Button label="Log time" onPress={() => open('/timesheets', 'Timesheet')} style={{ marginBottom: 16 }} />
       {data && data.open === 0 && <Card><Text style={st.muted}>Nothing assigned to you right now.</Text></Card>}
@@ -116,13 +116,13 @@ const st = StyleSheet.create({
   pillText: { fontSize: 12, fontWeight: '700' },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
   bar: { flex: 1, height: 6, borderRadius: 3, backgroundColor: C.grey, overflow: 'hidden' },
-  fill: { height: 6, backgroundColor: C.blue },
+  fill: { height: 6, backgroundColor: C.action },
   percent: { width: 38, textAlign: 'right', color: C.muted, fontSize: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
   chip: { borderRadius: radius.pill, borderWidth: 1, borderColor: C.line, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#fff' },
-  chipOn: { backgroundColor: C.blue, borderColor: C.blue },
+  chipOn: { backgroundColor: C.action, borderColor: C.action },
   chipText: { color: C.ink, fontSize: 13 },
-  link: { color: C.blue, fontSize: 14, fontWeight: '700', marginTop: 12 },
+  link: { color: C.orangeText, fontSize: 14, fontWeight: '700', marginTop: 12 },
   done: { paddingVertical: 8 },
   doneTitle: { color: C.ink, fontSize: 14 },
   line: { borderTopWidth: 1, borderTopColor: C.line },

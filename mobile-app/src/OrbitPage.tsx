@@ -116,7 +116,7 @@ export function OrbitPage({ token, path, title, onClose, onSignedOut, active }: 
           onError={() => { setError("Can't reach Orbit. Check your internet connection and try again."); setLoading(false); }}
         />
       ) : null}
-      {loading && !error && <View style={st.loading} pointerEvents="none"><ActivityIndicator color={C.blue} /></View>}
+      {loading && !error && <View style={st.loading} pointerEvents="none"><ActivityIndicator color={C.action} /></View>}
     </View>
   );
 }

@@ -28,9 +28,9 @@ export function Approvals({ token, open, changed }: NativeProps) {
 
   const decided = () => { void load(); changed(); };
 
-  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.blue} /></View>;
+  if (!data && !error) return <View style={st.center}><ActivityIndicator color={C.action} /></View>;
   return (
-    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.blue} />}>
+    <ScrollView style={st.page} contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={load} tintColor={C.action} />}>
       {error ? <Text style={st.error}>{error}</Text> : null}
       {data && data.total === 0 && (
         <Card><Text style={st.title}>Nothing waiting</Text><Text style={st.muted}>You're all caught up.</Text></Card>
@@ -109,5 +109,5 @@ const st = StyleSheet.create({
   error: { color: C.red, fontSize: 14, marginTop: 8 },
   buttons: { flexDirection: 'row', gap: 10, marginTop: 12 },
   openLink: { marginTop: 12, alignSelf: 'flex-start' },
-  openText: { color: C.blue, fontSize: 14, fontWeight: '600' },
+  openText: { color: C.orangeText, fontSize: 14, fontWeight: '600' },
 });

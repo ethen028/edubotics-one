@@ -13,6 +13,7 @@ Orbit is the internal operations app for Edubotics Global (Kochi, Kerala): CRM, 
 | [docs/SECURITY.md](docs/SECURITY.md) | Rules every change must keep (permissions, files, secrets) |
 | [docs/TESTING.md](docs/TESTING.md) | Which checks to run and how to add tests |
 | [docs/convex.md](docs/convex.md) | The move to Convex: which modules live there, how sign-in and company checks work in Convex |
+| [docs/launch-checklist-2026-11.md](docs/launch-checklist-2026-11.md) | Launch checklist status, what Orbit keeps, and what is left for the owner; [docs/incident-plan.md](docs/incident-plan.md) for when something goes wrong |
 | [README.md](README.md) | Module list and how to run it |
 
 The long developer handover (every module, the data model, business rules, screenshots) is kept outside the repo in the handover pack: `HANDOVER.md` / "Orbit: Developer Handover". Ask the owner for it if you need more than these docs.
@@ -25,7 +26,7 @@ The long developer handover (every module, the data model, business rules, scree
 4. **Money and numbering are tested code.** GST, TDS, payroll, commission and document numbers live in `src/lib/` and have tests in `tests/`. Change them only with a test that shows the new behaviour.
 5. **Schema changes go through migrations.** Edit `prisma/schema.prisma`, run `npm run db:migrate`, commit the new folder under `prisma/migrations/` and the refreshed `src/lib/prisma-relations.ts` (the company filter's foreign-key list; a test fails if it is stale). Never edit an applied migration. Make Prisma clients only with `newPrismaClient()` (`src/lib/prisma-client.ts`); Prisma 7 needs the `pg` driver passed in. New tables get row-level security switched on (see `prisma/migrations/20261017133000_private_table_rls`).
 6. **Statutory payroll switches stay off** (PF, ESI, professional tax, TDS, gratuity) until the owner's accountant confirms them. Don't change their defaults.
-7. **Keep the look.** One blue accent (with the robot logo's orange for small marks) on a pale blue-grey page with white cards and a deep blue-navy menu. Brand colours live in `src/lib/brand.ts` and the tokens at the top of `src/app/globals.css`. No new colours, extra gradients, heavy effects or emoji in the UI. See the design doc.
+7. **Keep the look.** Bauhaus (owner's choice, 30 Nov 2026): flat colour blocks in the brand blue, deep navy and robot orange, a yellow for shapes only, near-black ink for text and rules, on a warm paper page with white square-cornered cards and a navy menu; Jost for titles and numbers. Brand colours live in `src/lib/brand.ts` and the tokens at the top of `src/app/globals.css`. No new colours, soft shadows, glass, glow, decorative gradients or emoji in the UI. See the design doc.
 8. **Write for staff, not developers.** Labels and messages are short plain English ("Leave approved", not "Mutation succeeded").
 9. **Never commit secrets or `.env`.** `npm run security:secrets` runs in CI.
 10. **Every query stays in one company.** Orbit holds a group of companies; `db` filters every query to the current company by itself (`src/lib/company-scope.ts`). Use `rawDb` only where docs/ARCHITECTURE.md says, and add `"companyId"` by hand to raw SQL. New tables get a `companyId` like the others.

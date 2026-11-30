@@ -6,6 +6,7 @@
 npm run typecheck   # next typegen + tsc
 npm run lint
 npm test            # unit tests in tests/, no database needed
+npm run test:coverage   # the same tests, failing if money and numbering code drops below 80% covered (CI runs this)
 npm run build
 ```
 
