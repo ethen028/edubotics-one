@@ -82,7 +82,7 @@ export default async function NoticePage({ params }: PageProps<"/notices/[id]">)
               <div className="mt-5 border-t border-slate-100 pt-4">
                 {notice.attachment.mimeType.startsWith("image/") ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={fileUrl} alt={notice.attachment.fileName} className="max-h-[32rem] rounded-lg border border-slate-200" />
+                  <img src={fileUrl} alt={notice.attachment.fileName} loading="lazy" decoding="async" className="max-h-[32rem] max-w-full rounded-lg border border-slate-200" />
                 ) : null}
                 <a href={fileUrl} target="_blank" rel="noopener" className="btn-secondary mt-3">
                   <Icon name="paperclip" className="h-4 w-4" />

@@ -8,16 +8,18 @@
     color-scheme: dark;
     --logo-word: #ffffff;
     --logo-tagline: #c7d8ee;
-    --page-bg: #0b1220;
-    --line: #1f2c40;
-    --color-surface: #121b2b;
+    /* Bauhaus dark (30 Nov 2026): near-black page, dark grey cards, paper-coloured rules. */
+    --page-bg: #101216;
+    --line: #2a2e36;
+    --color-surface: #191c22;
+    --color-rule: #cfc9bc;
     --color-navy: #0e2347; /* deep blue-navy menu rail */
     /* Selected backgrounds: deep blue with pale blue text. */
     --color-mint: #15305a;
     --color-ink: #cfe1f7;
-    --tint-2: #112640;
-    --tint-3: #10293a;
-    --tint-4: #2a2416;
+    --tint-2: #142238;
+    --tint-3: #2a2410;
+    --tint-4: #2e1d12;
     --tint-line-2: #1d3a63;
     --tint-line-3: #1a4058;
     --tint-line-4: #3d3420;

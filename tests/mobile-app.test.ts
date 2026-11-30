@@ -58,7 +58,9 @@ test("the phone app's icons and colours are the web app's", async () => {
   for (const [, name, d] of pairs) assert.ok(web.includes(`\n  ${name}: ${d},`), `phone icon ${name} differs from the web icon`);
   const { BRAND } = await import("../src/lib/brand");
   const theme = readFileSync("mobile-app/src/theme.ts", "utf8");
-  for (const key of ["blue", "navy", "orange", "page", "line", "ink", "muted", "tint", "onNavyMuted"] as const) {
+  // The brand colours match. Page, line and text colours belong to each app's own look (the web app moved to the
+  // Bauhaus paper page on 30 Nov 2026; the phone app's own theme comes separately).
+  for (const key of ["blue", "navy", "orange", "muted", "tint", "onNavyMuted"] as const) {
     assert.match(theme, new RegExp(`\\b${key}: '${BRAND[key]}'`), `phone colour ${key} should be ${BRAND[key]}`);
   }
 });

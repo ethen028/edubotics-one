@@ -11,6 +11,7 @@ import { todayIST } from "@/lib/time";
 import { canManageWorkshop, dateSpan, standing } from "@/lib/workshops";
 import { issueCertificates } from "../../actions";
 import { emailWorkshopCertificates } from "../../../emails/actions";
+import { isSending } from "@/lib/background-mail";
 import { loadWorkshop } from "../../data";
 import { CopyButton } from "@/components/copy-button";
 
@@ -152,6 +153,8 @@ export default async function WorkshopCertificatesPage({ params }: PageProps<"/w
             <h2 className="font-semibold">Email certificates</h2>
             {setup !== "READY" ? (
               <MailNotReady setup={setup} admin={user.role === "ADMIN"} />
+            ) : isSending(`certificates:${w.id}`) ? (
+              <p className="text-slate-600" role="status">Certificates are being sent now. Refresh in a minute to see who has theirs; you&apos;ll also get a note in your Inbox.</p>
             ) : toEmail.length === 0 ? (
               <p className="text-slate-500">{issued.length ? "Everyone with a certificate has it by email." : "Issue certificates first."}</p>
             ) : (

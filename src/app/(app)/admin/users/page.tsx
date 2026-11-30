@@ -15,10 +15,15 @@ export default async function UsersPage() {
   const me = await requireUser(["ADMIN"]);
   const [users, employees, settings] = await Promise.all([
     db.user.findMany({
-      include: { employee: true, _count: { select: { sessions: { where: { endedAt: null } } } } },
+      // Only what the table shows: the whole employee record (pay, bank, documents) is not needed here.
+      include: { employee: { select: { id: true } }, _count: { select: { sessions: { where: { endedAt: null } } } } },
       orderBy: { name: "asc" },
     }),
-    db.employee.findMany({ where: { status: { not: "EXITED" } }, orderBy: { firstName: "asc" } }),
+    db.employee.findMany({
+      where: { status: { not: "EXITED" } },
+      select: { id: true, code: true, firstName: true, lastName: true, userId: true },
+      orderBy: { firstName: "asc" },
+    }),
     getSettings(),
   ]);
   const locked = await lockedEmails(

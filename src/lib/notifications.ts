@@ -21,6 +21,7 @@ export const NOTIFICATION_KINDS = {
   "meeting.changed": "Meeting changed",
   "meeting.cancelled": "Meeting cancelled",
   "call.started": "Video call",
+  "emails.sent": "Emails sent",
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;

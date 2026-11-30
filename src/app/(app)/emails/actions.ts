@@ -16,6 +16,7 @@ import { canRecruit } from "@/lib/recruitment";
 import { monthLabel } from "@/lib/payroll";
 import { certificateEmail, payslipEmail } from "@/lib/email-templates";
 import { canManageWorkshop, dateSpan } from "@/lib/workshops";
+import { sendInBackground } from "@/lib/background-mail";
 import type { FormState } from "@/components/action-form";
 
 // Every email here goes out because someone pressed Send (the automatic reminder round is in src/lib/payment-reminders.ts). Each one is recorded in the email history.
@@ -185,22 +186,23 @@ export async function emailRunPayslips(runId: string): Promise<FormState> {
     select: { id: true, employee: { select: { firstName: true, lastName: true } } },
   });
   if (waiting.length === 0) return { ok: "Everyone already has this month's payslip." };
-  const failed: string[] = [];
-  for (const p of waiting) {
-    const result = await sendPayslip(p.id, user.id, ready.settings);
-    if ("error" in result) {
-      failed.push(`${p.employee.firstName} ${p.employee.lastName}`.trim());
-      // A wrong password or unreachable server fails every one the same way: stop and say why.
-      if (failed.length === 1 && waiting.length > 1 && /password|reach/.test(result.error)) {
-        revalidatePath(`/payroll/${run.month}`);
-        return { error: result.error };
+  const what = `${monthLabel(run.month)} payslips`;
+  const started = await sendInBackground(`payslips:${runId}`, user.id, { what, href: `/payroll/${run.month}` }, async () => {
+    const failed: string[] = [];
+    for (const [i, p] of waiting.entries()) {
+      const result = await sendPayslip(p.id, user.id, ready.settings);
+      if ("error" in result) {
+        failed.push(`${p.employee.firstName} ${p.employee.lastName}`.trim());
+        // A wrong password or unreachable server fails every one the same way: stop and say why.
+        if (failed.length === 1 && waiting.length > 1 && /password|reach/.test(result.error)) {
+          return { sent: i, total: waiting.length, failed, stopped: result.error };
+        }
       }
     }
-  }
-  revalidatePath(`/payroll/${run.month}`);
-  const sent = waiting.length - failed.length;
-  if (failed.length) return { error: `Sent ${sent} of ${waiting.length}. Not sent to ${failed.join(", ")}: see the reason next to each name.` };
-  return { ok: `Payslips sent to ${sent} ${sent === 1 ? "person" : "people"}.` };
+    return { sent: waiting.length - failed.length, total: waiting.length, failed };
+  });
+  if (!started) return { error: "These payslips are already being sent. You'll get a note in your Inbox when they've gone." };
+  return { ok: `Sending ${waiting.length} payslip${waiting.length === 1 ? "" : "s"}. You'll get a note in your Inbox when they've gone.` };
 }
 
 // ─── Interviews ────────────────────────────────────────────────────────────
@@ -303,29 +305,30 @@ export async function emailWorkshopCertificates(workshopId: string): Promise<For
       : { ok: "Everyone with a certificate already has it by email." };
   }
   const dates = dateSpan(workshop);
-  const failed: string[] = [];
-  for (const c of withEmail) {
-    const draft = certificateEmail({ name: c.registration.name, workshop: workshop.title, dates, number: c.number }, user.name, ready.settings);
-    const pdf = (await certificatePdf(c.id))!;
-    const result = await sendEmail(
-      { kind: "CERTIFICATE", to: [c.registration.email!], ...draft, attachments: [pdf], links: { certificateId: c.id } },
-      ready.settings,
-      user.id,
-    );
-    if ("error" in result) {
-      failed.push(c.registration.name);
-      // A wrong password or unreachable server fails every one the same way: stop and say why.
-      if (failed.length === 1 && withEmail.length > 1 && /password|reach/.test(result.error)) {
-        revalidatePath(`/workshops/${workshopId}`, "layout");
-        return { error: result.error };
+  const settings = ready.settings;
+  const started = await sendInBackground(`certificates:${workshopId}`, user.id, { what: `${workshop.title} certificates`, href: `/workshops/${workshopId}/certificates` }, async () => {
+    const failed: string[] = [];
+    for (const [i, c] of withEmail.entries()) {
+      const draft = certificateEmail({ name: c.registration.name, workshop: workshop.title, dates, number: c.number }, user.name, settings);
+      const pdf = (await certificatePdf(c.id))!;
+      const result = await sendEmail(
+        { kind: "CERTIFICATE", to: [c.registration.email!], ...draft, attachments: [pdf], links: { certificateId: c.id } },
+        settings,
+        user.id,
+      );
+      if ("error" in result) {
+        failed.push(c.registration.name);
+        // A wrong password or unreachable server fails every one the same way: stop and say why.
+        if (failed.length === 1 && withEmail.length > 1 && /password|reach/.test(result.error)) {
+          return { sent: i, total: withEmail.length, failed, stopped: result.error };
+        }
       }
     }
-  }
-  revalidatePath(`/workshops/${workshopId}`, "layout");
-  const sent = withEmail.length - failed.length;
-  const missing = noEmail ? ` ${noEmail} without an email address were skipped.` : "";
-  if (failed.length) return { error: `Sent ${sent} of ${withEmail.length}. Not sent to ${failed.join(", ")}.${missing}` };
-  return { ok: `Certificates sent to ${sent} ${sent === 1 ? "person" : "people"}.${missing}` };
+    return { sent: withEmail.length - failed.length, total: withEmail.length, failed };
+  });
+  const missing = noEmail ? ` ${noEmail} without an email address will be skipped.` : "";
+  if (!started) return { error: "These certificates are already being sent. You'll get a note in your Inbox when they've gone." };
+  return { ok: `Sending ${withEmail.length} certificate${withEmail.length === 1 ? "" : "s"}. You'll get a note in your Inbox when they've gone.${missing}` };
 }
 
 // ─── HR letters ────────────────────────────────────────────────────────────

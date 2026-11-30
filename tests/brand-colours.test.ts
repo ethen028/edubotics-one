@@ -32,6 +32,8 @@ test("globals.css uses the same brand colours as src/lib/brand.ts", () => {
   assert.equal(token("--color-slate-900"), BRAND.ink);
   assert.equal(token("--color-slate-500"), BRAND.muted);
   assert.equal(token("--color-mint"), BRAND.tint);
+  assert.equal(token("--color-sun"), BRAND.sun);
+  assert.equal(token("--color-rule"), BRAND.ink);
 });
 
 const AA = 4.5;
@@ -46,12 +48,18 @@ const pairs: [string, string, string][] = [
   ["helper text on the page", token("--color-slate-400"), BRAND.page],
   ["text on pale blue selections", token("--color-ink"), BRAND.tint],
   ["blue links on pale blue selections", BRAND.blue, BRAND.tint],
+  ["ink text on yellow blocks (open menu section, waiting chips)", BRAND.ink, BRAND.sun],
+  ["ink text on the yellow hover of secondary buttons", BRAND.ink, BRAND.sun],
 ];
 for (const [what, fg, bg] of pairs) {
   test(`${what} passes WCAG AA`, () => {
     assert.ok(contrast(fg, bg) >= AA, `${fg} on ${bg} is ${contrast(fg, bg).toFixed(2)}:1`);
   });
 }
+
+test("the yellow is never a text colour: it fails AA on white", () => {
+  assert.ok(contrast(BRAND.sun, "#ffffff") < AA);
+});
 
 test("the orange stays a mark, not text: it fails AA on white", () => {
   // If this ever passes, the orange changed; re-check where it is used.

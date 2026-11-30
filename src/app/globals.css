@@ -2,10 +2,10 @@
 @import "./theme-dark.css";
 
 @theme inline {
-  /* Orbit look (Oct 2026): coloured icon rail and buttons after Ethen's second reference dashboard,
-     big soft white cards, pill buttons, Plus Jakarta Sans, pale tinted selections. */
+  /* Bauhaus look (30 Nov 2026): Plus Jakarta Sans for reading, Jost (a geometric face in the spirit of the
+     Bauhaus types) for titles, numbers and labels. */
   --font-sans: var(--font-jakarta);
-  --font-display: var(--font-jakarta);
+  --font-display: var(--font-jost);
 }
 
 @theme {
@@ -15,7 +15,10 @@
      buttons, tabs and links in the wordmark blue (brand-700 #2563ae, white on it 6.0:1), the face's lighter blue
      #1d7ec2 for focus and accents, the robot's orange #ee6c23 as a small accent, a pale blue-grey page #f4f7fb,
      white cards, pale blue #e2edf9 for selected backgrounds, deep ink #14233a text and blue-grey #4a5b71 for
-     secondary text. Same layout as before; only the colours changed. */
+     secondary text.
+     Bauhaus look (30 Nov 2026, owner's ask): the same blue, navy and orange as the primary colours, plus a
+     yellow (#f4b61a) for shapes only; warm paper page #f5f2ea, near-black ink #16191f for text and rules,
+     square corners, flat surfaces with no soft shadows, and circle / square / triangle marks. */
   --color-brand-50: #f1f6fc;
   --color-brand-100: #e2edf9;
   --color-brand-200: #c5daf2;
@@ -33,25 +36,46 @@
   --color-slate-200: #dce4ee;
   --color-slate-400: #56677d; /* faint helper text; darker than stock so it passes 4.5:1 on the page */
   --color-slate-500: #4a5b71;
-  --color-slate-900: #14233a;
+  --color-slate-900: #16191f;
   --color-surface: #fff; /* cards, menu, inputs: white here, dark grey in dark mode */
+  --color-sun: #f4b61a; /* Bauhaus yellow: shapes and blocks only, ink text on it */
+  --color-rule: #16191f; /* the strong black line round cards, tables and buttons */
+
+  /* Square corners everywhere; rounded-full still makes circles (avatars, dots, the switch knob). */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+  /* Flat: no soft shadows. Things that float over the page (menus, the find box, toasts) get a hard offset block. */
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: 4px 4px 0 0 var(--color-rule);
+  --shadow-lg: 5px 5px 0 0 var(--color-rule);
+  --shadow-xl: 6px 6px 0 0 var(--color-rule);
+  --shadow-2xl: 8px 8px 0 0 var(--color-rule);
 }
 
 :root {
   /* The logo's wordmark for <LogoLockup variant="auto">; dark mode turns it white. */
   --logo-word: #2563ae;
   --logo-tagline: #3e3e3f;
-  --page-bg: #f4f7fb;
-  --line: #dce4ee;
+  --page-bg: #f5f2ea;
+  --line: #ddd7ca;
   --side-line: rgb(255 255 255 / 0.16);
-  /* Soft fills for the number cards, in turn: white, pale blue, pale sky, sand. */
+  /* Flat fills for the number cards, in turn: white, pale blue, pale yellow, pale orange. */
   --tint-1: var(--color-surface);
-  --tint-2: #e9f1fb;
-  --tint-3: #e8f5fb;
-  --tint-4: #fff1e6;
-  --tint-line-2: #c9dcf3;
-  --tint-line-3: #cbe7f4;
-  --tint-line-4: #fadcc4;
+  --tint-2: #e6eef9;
+  --tint-3: #fdf3d6;
+  --tint-4: #fde8da;
+  --tint-line-2: var(--color-rule);
+  --tint-line-3: var(--color-rule);
+  --tint-line-4: var(--color-rule);
 }
 
 body {
@@ -98,13 +122,17 @@ input[type="radio"] {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-weight: 700;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform,box-shadow] duration-150 active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-none border-2 px-4 py-[0.4375rem] font-display text-sm font-semibold tracking-wide whitespace-nowrap transition-[background-color,border-color,color,transform,box-shadow] duration-150 active:translate-x-px active:translate-y-px disabled:opacity-50 disabled:active:translate-none;
 }
 
 @utility btn-sm {
@@ -113,31 +141,31 @@ h2 {
 
 @layer components {
   .card {
-    @apply rounded-[1.25rem] border border-[var(--line)] bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,40,0.03),0_8px_24px_-16px_rgba(16,24,40,0.12)];
+    @apply rounded-none border-[1.5px] border-rule bg-surface p-5;
   }
   .label {
-    @apply mb-1 block text-xs font-medium text-slate-600;
+    @apply mb-1 block text-xs font-semibold tracking-wide text-slate-700;
   }
   .input {
-    @apply block w-full rounded-xl border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900 shadow-xs outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-brand-500 focus:ring-3 focus:ring-brand-100 disabled:bg-slate-50;
+    @apply block w-full rounded-none border-[1.5px] border-slate-500 bg-surface px-3 py-2 text-sm text-slate-900 outline-none transition-[border-color,box-shadow] placeholder:text-slate-400 focus:border-brand-700 focus:shadow-[3px_3px_0_0_var(--color-brand-700)] disabled:bg-slate-50;
   }
   .btn-primary {
-    @apply btn bg-brand-700 text-white hover:bg-brand-800;
+    @apply btn border-brand-700 bg-brand-700 text-white hover:border-navy hover:bg-navy;
   }
   .btn-secondary {
-    @apply btn border border-transparent bg-slate-100 text-slate-800 hover:bg-slate-200;
+    @apply btn border-rule bg-surface text-slate-900 hover:bg-sun hover:text-[#16191f];
   }
   .btn-danger {
-    @apply btn border border-red-200 bg-surface text-red-700 hover:bg-red-50;
+    @apply btn border-red-700 bg-surface text-red-700 hover:bg-red-50;
   }
   .table {
     @apply w-full text-left text-sm;
   }
   .table th {
-    @apply border-b border-slate-200 px-3 py-2 text-xs font-semibold tracking-wide text-slate-500 uppercase;
+    @apply border-b-2 border-rule px-3 py-2 font-display text-xs font-semibold tracking-wider text-slate-900 uppercase;
   }
   .table td {
-    @apply border-b border-slate-100 px-3 py-2.5 align-top;
+    @apply border-b border-[var(--line)] px-3 py-2.5 align-top;
   }
   .table tbody tr:hover {
     @apply bg-slate-50;
@@ -149,7 +177,7 @@ h2 {
      box, after the animated switch on uiarc.dev. Still a real checkbox, so forms send it as before; role="switch"
      makes screen readers say on or off. */
   .switch {
-    @apply relative inline-block h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 align-middle transition-colors duration-150 outline-none checked:bg-brand-700 focus-visible:ring-3 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-block h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-none bg-slate-300 align-middle transition-colors duration-150 outline-none checked:bg-brand-700 focus-visible:ring-3 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .switch::before {
     content: "";
@@ -160,49 +188,75 @@ h2 {
     @apply translate-x-4;
   }
 
-  /* Number cards: flat white with a short orange bar; the first card of a row is the accent tile, filled navy. */
+  /* Number cards: flat, square, outlined in ink, each with a small Bauhaus shape in the corner that cycles
+     circle (orange), square (blue), triangle (yellow). The first card of a row is the accent tile, filled navy
+     with a yellow circle. */
   .stat {
-    @apply relative flex flex-col justify-between pt-8 transition-colors duration-150;
+    @apply relative flex flex-col justify-between pt-9 transition-colors duration-150;
   }
   .stat::before {
     content: "";
-    @apply absolute top-4 left-5 h-1 w-6 rounded-full bg-spark;
+    @apply absolute top-4 left-5 h-3.5 w-3.5 rounded-full bg-spark;
+  }
+  .stat:nth-child(4n + 2)::before {
+    @apply rounded-none bg-brand-700;
+  }
+  .stat:nth-child(4n + 3)::before {
+    @apply rounded-none bg-sun;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .stat:nth-child(4n + 4)::before {
+    @apply h-3.5 w-7 bg-slate-900;
+    border-radius: 0.875rem 0.875rem 0 0;
+  }
+  .stat .stat-value {
+    @apply font-display;
   }
   .grid > .stat:first-child {
-    @apply border-transparent bg-navy;
-    background-image: linear-gradient(135deg, #173d73, var(--color-navy)); /* fixed blue: dark mode lightens brand-800 */
+    @apply border-navy bg-navy;
   }
   .grid > .stat:first-child::before {
-    @apply bg-spark;
+    @apply rounded-full bg-sun;
+    clip-path: none;
   }
   .grid > .stat:first-child .stat-arrow {
-    @apply border-white/40 text-white;
+    @apply border-white/60 text-white;
   }
   a.stat:hover {
-    @apply border-brand-300;
+    @apply bg-[var(--tint-3)];
+  }
+  .grid > a.stat:first-child:hover {
+    @apply bg-brand-800;
   }
   .stat-arrow {
-    @apply absolute top-4 right-4 flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-slate-500;
+    @apply absolute top-4 right-4 flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-rule text-slate-900;
   }
 
-  /* The navy banner at the top of overview pages (Home, Holidays): flat, with one faint ring on the right. */
+  /* The navy banner at the top of overview pages (Home, Holidays): flat and square, with a Bauhaus composition
+     on the right edge, an orange circle over a yellow square with a blue bar, kept clear of the text. */
   .hero-card {
-    @apply relative overflow-hidden rounded-[1.5rem] bg-navy;
+    @apply relative overflow-hidden rounded-none bg-navy;
   }
   .hero-card::before {
     content: "";
-    @apply pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full border-[56px] border-white/[0.05];
+    @apply pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-spark sm:h-56 sm:w-56;
+  }
+  .hero-card::after {
+    content: "";
+    @apply pointer-events-none absolute right-24 -bottom-6 h-16 w-16 bg-sun max-sm:hidden sm:right-40;
+    box-shadow: 4.5rem -1.5rem 0 -1.5rem var(--color-brand-500);
   }
   .hero-card > * {
-    @apply relative;
+    @apply relative z-[1];
   }
 
-  /* Recognition in the spotlight on Home: a soft blue card with the person's initials. */
+  /* Recognition in the spotlight on Home: a white card with a yellow block down the left and a circle with the
+     person's initials. */
   .recognition-spotlight {
-    @apply relative overflow-hidden rounded-[1.5rem] border border-brand-200 bg-linear-120 from-brand-50 to-surface;
+    @apply relative overflow-hidden rounded-none border-[1.5px] border-rule border-l-[10px] border-l-sun bg-surface;
   }
   .recognition-spotlight-avatar {
-    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-linear-135 from-brand-500 to-brand-800 text-sm font-semibold text-white;
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-700 font-display text-sm font-semibold text-white;
   }
 
   /* Little desk-calendar tile used in banners and date columns. */
@@ -223,11 +277,11 @@ h2 {
 
   /* Chart bars drawn as pills over a striped track. */
   .bar-track {
-    @apply relative flex h-full w-full max-w-7 items-end overflow-hidden rounded-full;
+    @apply relative flex h-full w-full max-w-7 items-end overflow-hidden rounded-none;
     background: repeating-linear-gradient(135deg, var(--color-slate-200) 0 2px, transparent 2px 7px);
   }
   .bar-fill {
-    @apply w-full rounded-full;
+    @apply w-full rounded-none;
     min-height: 0.375rem;
   }
 
@@ -258,8 +312,22 @@ h2 {
   .auth-bg {
     background: var(--page-bg);
   }
+  /* The welcome panel carries the Bauhaus composition: an orange circle top right, a yellow square and a blue
+     bar along the bottom edge, all clear of the logo and the text. */
   .auth-panel {
-    @apply bg-navy;
+    @apply relative overflow-hidden bg-navy;
+  }
+  .auth-panel::before {
+    content: "";
+    @apply pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-spark;
+  }
+  .auth-panel::after {
+    content: "";
+    @apply pointer-events-none absolute right-10 bottom-0 h-20 w-20 bg-sun;
+    box-shadow: -6rem 0 0 -1.75rem var(--color-brand-500);
+  }
+  .auth-panel > * {
+    @apply relative z-[1];
   }
 
   /* Menu: a navy rail of sections and a white panel with the pages of one section, side by side on computers;
@@ -284,7 +352,7 @@ h2 {
     @apply text-slate-400;
   }
   .sidebar-toggle {
-    @apply rounded-full px-3 py-1 text-sm text-slate-600 ring-1 ring-[var(--side-line)];
+    @apply rounded-none px-3 py-1 text-sm text-slate-600 ring-1 ring-[var(--side-line)];
   }
 
   /* Phones: the menu is a drawer that slides in from the left over a dimmed page. */
@@ -304,7 +372,7 @@ h2 {
 
   /* The rail: logo, Find a page, one button per section with its name underneath, then My account and Sign out. */
   .menu-rail {
-    @apply flex w-[4.75rem] shrink-0 flex-col items-center bg-navy px-1.5 py-3 md:rounded-3xl;
+    @apply flex w-[4.75rem] shrink-0 flex-col items-center bg-navy px-1.5 py-3;
   }
   .menu-rail-list {
     @apply flex min-h-0 w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto py-1;
@@ -317,7 +385,7 @@ h2 {
     @apply text-slate-900;
   }
   .menu-rail-item[data-shown] {
-    @apply bg-brand-300 text-navy hover:bg-brand-300 hover:text-navy;
+    @apply bg-sun text-[#16191f] hover:bg-sun hover:text-[#16191f];
   }
   .menu-rail-label {
     @apply max-w-full truncate px-0.5 text-[10.5px] leading-tight font-semibold;
@@ -337,13 +405,13 @@ h2 {
 
   /* The pages panel: white, like the cards, with the section's pages under small headings. */
   .menu-panel {
-    @apply min-w-0 flex-1 overflow-hidden md:ml-2 md:w-[13.75rem] md:flex-none md:rounded-3xl md:border md:border-[var(--line)] md:bg-surface;
+    @apply min-w-0 flex-1 overflow-hidden md:ml-2 md:w-[13.75rem] md:flex-none md:border-[1.5px] md:border-rule md:bg-surface;
   }
   .menu-panel-inner {
     @apply flex h-full flex-col px-3 py-4 md:w-[13.75rem];
   }
   .menu-panel-title {
-    @apply truncate font-display text-lg font-semibold text-ink;
+    @apply truncate font-display text-lg font-bold text-slate-900;
   }
   .menu-panel-close {
     @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-slate-500 hover:bg-slate-50 hover:text-slate-900;
@@ -358,7 +426,7 @@ h2 {
     @apply min-h-0 flex-1 space-y-0.5 overflow-y-auto;
   }
   .menu-panel-section {
-    @apply px-2 pt-3 pb-1 text-[10.5px] font-semibold tracking-wider text-slate-500 uppercase;
+    @apply px-2 pt-3 pb-1 font-display text-[10.5px] font-semibold tracking-widest text-slate-500 uppercase;
   }
 
   .brand-mark {
@@ -372,7 +440,7 @@ h2 {
     @apply fixed z-[60];
   }
   .nav-flyout-card {
-    @apply min-w-52 rounded-2xl border border-[var(--side-line)] bg-brand-800 p-2 shadow-2xl;
+    @apply min-w-52 rounded-none border-[1.5px] border-rule bg-navy p-2 shadow-xl;
     animation: flyout-in 160ms var(--ease-menu);
   }
   .nav-flyout-title {
@@ -382,13 +450,13 @@ h2 {
     @apply relative flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900;
   }
   .nav-link[data-active] {
-    @apply bg-mint font-semibold text-brand-700;
+    @apply bg-mint font-semibold text-ink;
   }
   .nav-flyout-card .nav-link {
     @apply px-3;
   }
   .nav-flyout-card .nav-link[data-active] {
-    @apply bg-brand-300 text-navy;
+    @apply bg-sun text-[#16191f];
   }
   .nav-icon {
     @apply h-4 w-4 shrink-0 opacity-75;
@@ -400,48 +468,52 @@ h2 {
      and a thin top edge on tables. Small marks only, as in the logo. */
   .nav-link[data-active]::before {
     content: "";
-    @apply absolute top-1/2 -left-0.5 h-4 w-[3px] -translate-y-1/2 rounded-full bg-spark;
+    @apply absolute top-1/2 -left-0.5 h-4 w-1 -translate-y-1/2 rounded-none bg-spark;
   }
   .page-title {
     @apply pb-2;
-    background: linear-gradient(var(--color-spark), var(--color-spark)) left bottom / 28px 3px no-repeat;
+    /* A short Bauhaus stripe under page titles: blue, orange, yellow blocks. */
+    background:
+      linear-gradient(var(--color-brand-700), var(--color-brand-700)) 0 100% / 16px 5px no-repeat,
+      linear-gradient(var(--color-spark), var(--color-spark)) 16px 100% / 16px 5px no-repeat,
+      linear-gradient(var(--color-sun), var(--color-sun)) 32px 100% / 16px 5px no-repeat;
   }
   .card:has(> .table) {
-    @apply border-t-[3px] border-t-spark;
+    @apply border-t-[5px] border-t-navy;
   }
   .nav-badge {
-    @apply rounded-full bg-white px-1.5 text-[11px] font-semibold text-brand-700;
+    @apply rounded-none bg-white px-1.5 text-[11px] font-semibold text-brand-700;
   }
   .avatar {
-    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-linear-135 from-brand-500 to-brand-800 text-xs font-semibold text-white;
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-700 font-display text-xs font-semibold text-white;
   }
 
   /* Bar along the top of every page on computers. */
   .topbar {
-    @apply mb-3 flex items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-surface px-2 py-2 sm:gap-3 md:px-4;
+    @apply mb-3 flex items-center justify-between gap-2 rounded-none border-[1.5px] border-rule bg-surface px-2 py-2 sm:gap-3 md:px-4;
   }
   /* Light / Dark switch in the top bar, as in the reference: two halves, the current one filled. */
   .theme-pill {
-    @apply flex items-center gap-0.5 rounded-full border border-slate-200 p-0.5;
+    @apply flex items-center gap-0.5 rounded-none border-[1.5px] border-rule p-0.5;
   }
   .theme-pill button {
-    @apply flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900;
+    @apply flex h-8 items-center gap-1.5 rounded-none px-2.5 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900;
   }
   .theme-pill button[aria-pressed="true"] {
     @apply bg-brand-700 text-white hover:text-white;
   }
   /* The superadmin's company picker in the top bar (src/components/company-switcher.tsx). */
   .company-switch {
-    @apply flex h-9 min-w-0 items-center gap-1.5 rounded-full border border-slate-200 pr-1 pl-3 sm:max-w-[14rem];
+    @apply flex h-9 min-w-0 items-center gap-1.5 rounded-none border-[1.5px] border-rule pr-1 pl-3 sm:max-w-[14rem];
   }
   .company-switch select {
-    @apply h-8 min-w-0 flex-1 cursor-pointer truncate rounded-full bg-transparent pr-1 text-sm font-medium text-slate-800 focus:outline-none;
+    @apply h-8 min-w-0 flex-1 cursor-pointer truncate rounded-none bg-transparent pr-1 text-sm font-medium text-slate-800 focus:outline-none;
   }
   .icon-btn {
-    @apply relative flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900;
+    @apply relative flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-rule text-slate-900 transition-colors hover:bg-sun hover:text-[#16191f];
   }
   .icon-btn-dot {
-    @apply absolute -top-1 -right-1 min-w-4 rounded-full bg-red-500 px-1 text-center text-[10px] leading-4 font-semibold text-white;
+    @apply absolute -top-1 -right-1 min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] leading-4 font-semibold text-white;
   }
 }
 
@@ -524,7 +596,7 @@ h2 {
    a "find anything" bar in the top bar, and tabs for the pages of the section you are in. ── */
 @layer components {
   .find-button {
-    @apply flex w-full max-w-md items-center gap-2 rounded-xl border border-slate-200 bg-[var(--page-bg)] px-3 py-2 text-sm text-slate-500 transition-colors hover:border-slate-300 hover:text-slate-900;
+    @apply flex w-full max-w-md items-center gap-2 rounded-none border-[1.5px] border-rule bg-[var(--page-bg)] px-3 py-2 text-sm text-slate-500 transition-colors hover:text-slate-900;
   }
   .find-button > span {
     @apply min-w-0 truncate;
@@ -533,7 +605,7 @@ h2 {
     @apply hidden rounded-md border border-slate-200 bg-surface px-1.5 py-0.5 font-sans text-[11px] text-slate-500 sm:inline;
   }
   .palette {
-    @apply m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border border-[var(--line)] bg-surface p-0 text-slate-900 shadow-2xl;
+    @apply m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-none border-2 border-rule bg-surface p-0 text-slate-900 shadow-2xl;
   }
   .palette::backdrop {
     background: rgb(8 24 48 / 0.5);
@@ -573,20 +645,20 @@ h2 {
     @apply mb-3 flex flex-wrap items-center gap-2 px-1 text-sm;
   }
   .waiting-chip {
-    @apply rounded-full bg-mint px-3 py-1 text-xs font-medium text-ink hover:brightness-95;
+    @apply rounded-none border-[1.5px] border-rule bg-sun px-3 py-0.5 text-xs font-semibold text-[#16191f] hover:bg-surface hover:text-slate-900;
   }
   .section-tabs {
     @apply mb-5 flex items-center gap-3 md:mx-4;
   }
   .section-tabs-title {
-    @apply hidden shrink-0 items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase lg:flex;
+    @apply hidden shrink-0 items-center gap-1.5 font-display text-xs font-semibold tracking-widest text-slate-900 uppercase lg:flex;
   }
   .section-tabs-track {
-    @apply relative isolate flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-full border border-[var(--line)] bg-surface p-1;
+    @apply relative isolate flex min-w-0 flex-1 gap-1 overflow-x-auto rounded-none border-[1.5px] border-rule bg-surface p-1;
     scrollbar-width: none;
   }
   .section-tab {
-    @apply relative z-[1] flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
+    @apply relative z-[1] flex shrink-0 items-center gap-1.5 rounded-none px-3.5 py-1.5 text-sm whitespace-nowrap text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900;
   }
   .section-tab[data-active] {
     @apply bg-navy font-semibold text-white hover:bg-navy hover:text-white;
@@ -595,7 +667,7 @@ h2 {
      open tab paints its own navy, so the row never looks empty. The text turns white a moment after the pill
      sets off, so it is never white on white. */
   .section-tabs-pill {
-    @apply pointer-events-none absolute top-1 bottom-1 left-0 z-0 rounded-full bg-navy;
+    @apply pointer-events-none absolute top-1 bottom-1 left-0 z-0 rounded-none bg-navy;
   }
   .section-tabs-pill[data-slide] {
     transition:
@@ -608,10 +680,10 @@ h2 {
   }
   .section-tab[data-active]::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-spark;
+    @apply h-2 w-2 rounded-full bg-sun;
   }
   .section-tab-count {
-    @apply rounded-full bg-amber-400 px-1.5 text-[11px] font-semibold text-amber-950;
+    @apply rounded-none bg-amber-400 px-1.5 text-[11px] font-semibold text-amber-950;
   }
 
   /* Home widgets, after the references: project cards with a progress line, a month calendar, inbox. */
@@ -637,13 +709,13 @@ h2 {
     @apply bg-white;
   }
   .progress-track {
-    @apply h-1.5 w-full overflow-hidden rounded-full bg-slate-200;
+    @apply h-1.5 w-full overflow-hidden rounded-none bg-slate-200;
   }
   .progress-fill {
-    @apply h-full rounded-full bg-brand-700;
+    @apply h-full rounded-none bg-brand-700;
   }
   .rag {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-none px-2 py-0.5 text-xs font-medium;
   }
   .rag::before {
     content: "";
@@ -683,7 +755,7 @@ h2 {
     @apply grid grid-flow-col grid-rows-7 gap-[3px];
   }
   .heat-cell {
-    @apply block aspect-square rounded-[3px] bg-slate-200;
+    @apply block aspect-square rounded-none bg-slate-200;
   }
   .heat-cell[data-cell="1"] {
     @apply bg-brand-200;
@@ -780,10 +852,10 @@ h2 {
     @apply text-[11px] font-semibold tracking-[0.12em] uppercase;
   }
   .filter-surface {
-    @apply rounded-2xl border border-[var(--line)] bg-surface p-4;
+    @apply rounded-2xl border-[1.5px] border-rule bg-surface p-4;
   }
   .filter-chip {
-    @apply inline-flex min-h-9 items-center justify-center rounded-full border border-slate-300 bg-surface px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900;
+    @apply inline-flex min-h-9 items-center justify-center rounded-none border-[1.5px] border-slate-400 bg-surface px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-rule hover:text-slate-900;
   }
   .filter-chip-active {
     @apply border-brand-700 bg-brand-700 text-white hover:border-brand-800 hover:text-white;
@@ -805,7 +877,7 @@ h2 {
     @apply fixed right-4 bottom-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-surface text-slate-600 shadow-md transition-opacity hover:text-brand-700 md:right-6 md:bottom-6;
   }
   .offline-note {
-    @apply fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg;
+    @apply fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-none bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg;
   }
   .draft-note {
     @apply col-span-full mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm text-brand-800;
@@ -877,7 +949,7 @@ h2 {
 
   /* CRM deals board and list. */
   .crm-summary > div {
-    @apply rounded-[1.25rem] border border-[var(--line)] bg-surface px-5 py-4;
+    @apply rounded-none border-[1.5px] border-rule bg-surface px-5 py-4;
   }
   .crm-summary > div > span,
   .crm-summary small {
@@ -897,7 +969,7 @@ h2 {
     @apply text-white/75;
   }
   .crm-toolbar {
-    @apply mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-surface p-3;
+    @apply mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[1.5px] border-rule bg-surface p-3;
   }
   .crm-search {
     @apply flex min-w-0 flex-[1_1_22rem] items-center gap-2;
@@ -909,10 +981,10 @@ h2 {
     @apply min-w-0 flex-1;
   }
   .deal-view-switch {
-    @apply inline-flex gap-1 rounded-full bg-slate-100 p-1;
+    @apply inline-flex gap-1 rounded-none bg-slate-100 p-1;
   }
   .deal-view-switch a {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-slate-600;
+    @apply inline-flex items-center gap-1.5 rounded-none px-3 py-1.5 text-xs text-slate-600;
   }
   .deal-view-switch [aria-current] {
     @apply bg-surface font-semibold text-ink;
@@ -927,7 +999,7 @@ h2 {
     @apply w-68 min-w-0 shrink-0;
   }
   .deal-column > header {
-    @apply mb-3 rounded-2xl border border-[var(--line)] bg-surface p-3;
+    @apply mb-3 rounded-2xl border-[1.5px] border-rule bg-surface p-3;
   }
   .deal-column > header > div {
     @apply flex items-center gap-2;
@@ -960,7 +1032,7 @@ h2 {
     @apply inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold text-slate-700;
   }
   .deal-card {
-    @apply rounded-2xl border border-[var(--line)] bg-surface p-4;
+    @apply rounded-2xl border-[1.5px] border-rule bg-surface p-4;
   }
   .deal-card-title {
     @apply block text-sm font-semibold text-slate-900 hover:text-brand-700 hover:underline;
@@ -998,7 +1070,7 @@ h2 {
 
   /* Projects overview. */
   .project-metric {
-    @apply block rounded-[1.25rem] border border-[var(--line)] bg-surface p-5;
+    @apply block rounded-none border-[1.5px] border-rule bg-surface p-5;
   }
   .project-metric > div {
     @apply flex items-center justify-between gap-2 text-xs text-slate-500;
@@ -1053,7 +1125,7 @@ h2 {
     @apply rounded-lg bg-slate-100 px-2 py-1 text-[11px] whitespace-nowrap text-slate-600;
   }
   .milestone-strip {
-    @apply rounded-2xl border border-[var(--line)] bg-surface p-5;
+    @apply rounded-2xl border-[1.5px] border-rule bg-surface p-5;
   }
   .milestone-strip h2 {
     @apply mb-3 text-sm font-semibold;
@@ -1070,7 +1142,7 @@ h2 {
 
   /* HR "My day" and the inventory overview. */
   .module-summary > :is(section, a, div) {
-    @apply block min-w-0 rounded-[1.25rem] border border-[var(--line)] bg-surface p-5;
+    @apply block min-w-0 rounded-none border-[1.5px] border-rule bg-surface p-5;
   }
   .module-summary > :is(section, a, div) > span:first-child,
   .module-summary small {
@@ -1135,10 +1207,10 @@ h2 {
     @apply mt-1 block text-[11px] text-slate-500;
   }
   .module-links {
-    @apply flex flex-wrap gap-2 rounded-2xl border border-[var(--line)] bg-surface p-3;
+    @apply flex flex-wrap gap-2 rounded-2xl border-[1.5px] border-rule bg-surface p-3;
   }
   .module-links a {
-    @apply inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-[13px] font-medium text-brand-700 hover:bg-brand-50;
+    @apply inline-flex min-h-9 items-center rounded-none px-3 py-1.5 text-[13px] font-medium text-brand-700 hover:bg-brand-50;
   }
 
   /* Admin › Roles and permissions table. */
@@ -1168,163 +1240,81 @@ main .grid > * {
   }
 }
 
-/* ── Liquid, layered feel (18 Oct 2026, Ethen: "more liquidity and spatial"). Kept light on purpose:
-   frosted glass only on things that float over the page (top bar, menus, dialogs), soft stacked shadows
-   for depth, one faint glow behind the page, and smooth easing. Text stays on solid or near-solid
-   surfaces so it keeps its 4.5:1 contrast; reduced motion and reduced transparency switch it all off. ── */
+/* ── Bauhaus look (30 Nov 2026, owner's ask). Replaces the frosted "liquid" layer of 18 Oct: no glass, no glow,
+   no soft shadows. Flat colour blocks, ink rules and square corners; the top bar is solid and stays in reach while
+   scrolling; things that open over the page get a hard offset block (the --shadow-* tokens). Motion is kept to
+   the purposeful moves listed in docs/DESIGN_SYSTEM.md, and stops under reduced motion. ── */
 @media screen {
   :root {
-    --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
-    --depth-1: 0 1px 2px rgb(15 45 87 / 0.04), 0 6px 16px -10px rgb(15 45 87 / 0.12);
-    --depth-2: 0 2px 4px rgb(15 45 87 / 0.05), 0 18px 36px -18px rgb(37 99 174 / 0.28);
-    --glass: rgb(255 255 255 / 0.86);
-    --glass-strong: rgb(255 255 255 / 0.94);
-    --glass-line: rgb(255 255 255 / 0.65);
-  }
-  html:is([data-theme="DARK"], [data-theme="SYSTEM"][data-device="dark"]) {
-    --depth-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 18px -10px rgb(0 0 0 / 0.5);
-    --depth-2: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 36px -18px rgb(29 126 194 / 0.3);
-    --glass: rgb(18 28 44 / 0.88);
-    --glass-strong: rgb(18 28 44 / 0.96);
-    --glass-line: rgb(255 255 255 / 0.08);
+    --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1); /* the one easing; name kept for the components that use it */
   }
 
-  /* One faint blue glow behind the page, fixed so it doesn't scroll away. */
-  body {
-    background:
-      radial-gradient(60rem 36rem at 100% -10%, rgb(29 126 194 / 0.08), transparent 70%),
-      radial-gradient(40rem 30rem at -10% 110%, rgb(37 99 174 / 0.05), transparent 70%),
-      var(--page-bg);
-    background-attachment: fixed;
-  }
-
-  /* Cards sit on soft stacked shadows; ones you can click rise a little when pointed at. */
+  /* Cards you can click lift onto a hard ink block when pointed at, the Bauhaus way of saying "press me". */
   .card {
-    box-shadow: var(--depth-1);
     transition:
-      transform 260ms var(--ease-liquid),
-      box-shadow 260ms var(--ease-liquid),
-      border-color 200ms ease;
+      transform 150ms var(--ease-liquid),
+      box-shadow 150ms var(--ease-liquid),
+      background-color 150ms ease;
   }
   :is(a.card, a.stat, .project-card, .deal-card):hover {
-    transform: translateY(-2px);
-    box-shadow: var(--depth-2);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 var(--color-rule);
   }
 
-  /* The top bar floats over the page as frosted glass and stays in reach while scrolling. */
   .topbar {
     position: sticky;
     top: 0.5rem;
     z-index: 20;
-    background: var(--glass);
-    border-color: var(--glass-line);
-    box-shadow: var(--depth-1);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
   }
-  .section-tabs {
-    background: var(--glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  .section-tabs-track {
+    background: var(--color-surface);
   }
 
-  /* The navy rail: a gentle top-to-bottom sheen and a soft blue shadow so it floats beside the page. */
-  .menu-rail {
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 45%, rgb(0 0 0 / 0.08));
+  /* Eyebrow labels and section titles in the geometric face. */
+  .eyebrow,
+  .menu-rail-label,
+  .section-tab {
+    font-family: var(--font-display);
   }
-  @media (min-width: 768px) {
-    .menu-rail {
-      box-shadow: 0 24px 48px -24px rgb(15 45 87 / 0.55), inset 0 1px rgb(255 255 255 / 0.14);
-    }
-  }
-  .menu-rail-item,
-  .nav-link,
-  .section-tab,
-  .waiting-chip,
-  .theme-pill button {
-    transition:
-      background-color 220ms var(--ease-liquid),
-      color 220ms var(--ease-liquid),
-      box-shadow 220ms var(--ease-liquid),
-      transform 220ms var(--ease-liquid);
-  }
-  .menu-rail-item[data-shown],
-  .section-tab[data-active],
-  .theme-pill button[aria-pressed="true"] {
-    box-shadow: 0 6px 14px -8px rgb(15 45 87 / 0.45);
+  .menu-rail-label {
+    letter-spacing: 0.02em;
   }
 
-  /* Things that open over the page (menu panels, the find box) are frosted, with a blurred page behind. */
-  .nav-flyout-card {
-    background-color: rgb(29 79 147 / 0.9);
-    backdrop-filter: blur(16px) saturate(1.3);
-    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  /* The open menu section in the rail is a yellow square with a short orange tab on its left edge. */
+  .menu-rail-item[data-shown]::before {
+    content: "";
+    position: absolute;
+    left: -0.375rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 4px;
+    background: var(--color-spark);
   }
-  .palette {
-    background: var(--glass-strong);
-    backdrop-filter: blur(22px) saturate(1.4);
-    -webkit-backdrop-filter: blur(22px) saturate(1.4);
-    box-shadow: 0 30px 80px -30px rgb(15 45 87 / 0.55);
-    animation: liquid-pop 240ms var(--ease-liquid);
-  }
+
   .palette::backdrop {
-    backdrop-filter: blur(3px);
-  }
-  .sidebar-backdrop[data-open] {
-    backdrop-filter: blur(4px);
+    background: rgb(22 25 31 / 0.55);
   }
 
-  /* Buttons press in softly and the main one carries a faint blue lift. */
-  .btn-primary {
-    box-shadow: 0 8px 18px -10px rgb(37 99 174 / 0.7), inset 0 1px rgb(255 255 255 / 0.22);
+  /* Pressing a button nudges it into its block. */
+  .btn-primary:hover {
+    box-shadow: 3px 3px 0 0 var(--color-sun);
   }
-  :is(.btn-primary, .btn-secondary, .btn-danger) {
-    transition-timing-function: var(--ease-liquid);
-    transition-duration: 220ms;
+  .btn-secondary:hover {
+    box-shadow: 3px 3px 0 0 var(--color-rule);
   }
-  .input:focus {
-    box-shadow: 0 0 0 4px rgb(29 126 194 / 0.16), 0 8px 18px -14px rgb(37 99 174 / 0.5);
-  }
-
-  /* Each page arrives with a short rise, so moving around feels continuous. */
-  .app-main > div > :not(.topbar) {
-    animation: liquid-rise 320ms var(--ease-liquid) backwards; /* backwards: once it ends nothing stays transformed, so fixed dialogs inside keep working */
-  }
-}
-
-@keyframes liquid-rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@keyframes liquid-pop {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.98);
+  :is(.btn-primary, .btn-secondary, .btn-danger):active {
+    box-shadow: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-main > div > *,
-  .palette {
-    animation: none !important;
-  }
   :is(a.card, a.stat, .project-card, .deal-card):hover {
     transform: none !important;
   }
 }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .topbar,
-  .section-tabs,
-  .palette,
-  .nav-flyout-card {
-    background: var(--color-surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .nav-flyout-card {
-    background: var(--color-brand-800);
+@media (prefers-contrast: more) {
+  :root {
+    --line: var(--color-rule);
   }
 }
 
@@ -1340,7 +1330,7 @@ main .grid > * {
     @apply min-h-0 min-w-0 flex-col;
   }
   .chat-avatar {
-    @apply inline-flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-700;
+    @apply inline-flex shrink-0 items-center justify-center rounded-none bg-brand-100 font-semibold text-brand-700;
   }
   .chat-row {
     @apply flex items-center gap-3 rounded-xl px-2.5 py-2 hover:bg-slate-50;
@@ -1398,10 +1388,10 @@ main .grid > * {
     @apply absolute right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)];
   }
   .chat-tabs {
-    @apply flex shrink-0 items-center gap-0.5 rounded-full bg-slate-100 p-0.5 text-xs font-medium;
+    @apply flex shrink-0 items-center gap-0.5 rounded-none bg-slate-100 p-0.5 text-xs font-medium;
   }
   .chat-tabs a {
-    @apply rounded-full px-3 py-1 text-slate-600 hover:text-slate-900;
+    @apply rounded-none px-3 py-1 text-slate-600 hover:text-slate-900;
   }
   .chat-tabs a[aria-current="page"] {
     @apply bg-surface text-slate-900 shadow-sm;
@@ -1419,7 +1409,7 @@ main .grid > * {
     @apply max-h-56 max-w-64 rounded-xl object-cover;
   }
   .chat-picked {
-    @apply inline-flex max-w-48 items-center gap-1 truncate rounded-full bg-brand-50 px-2 py-0.5 text-brand-800;
+    @apply inline-flex max-w-48 items-center gap-1 truncate rounded-none bg-brand-50 px-2 py-0.5 text-brand-800;
   }
   /* A video call card: same light card for everyone, so the Join button reads the same in your bubble and theirs. */
   .chat-bubble.chat-call,
@@ -1448,7 +1438,7 @@ main .grid > * {
   @apply -mx-1 flex max-w-full gap-1.5 overflow-x-auto px-1 pb-1;
 }
 .dash-chip {
-  @apply shrink-0 rounded-full bg-surface px-3 py-1.5 text-sm whitespace-nowrap text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50;
+  @apply shrink-0 rounded-none bg-surface px-3 py-1.5 text-sm whitespace-nowrap text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50;
 }
 .dash-chip[aria-current="true"] {
   @apply bg-brand-600 text-white ring-brand-600 hover:bg-brand-700;
@@ -1457,7 +1447,7 @@ main .grid > * {
   @apply mb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase;
 }
 .dash-now {
-  @apply ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-600 uppercase;
+  @apply ml-1.5 rounded-none bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-600 uppercase;
 }
 .dash-change {
   @apply font-medium text-slate-600;

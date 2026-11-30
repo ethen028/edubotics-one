@@ -10,6 +10,7 @@ import { Badge, PageHeader } from "@/components/ui";
 import { formatDate, formatINR, humanize, toDateInput } from "@/lib/format";
 import { deleteRun, finalizeRun, markPaid, recalculateRun, removeSlip, reopenRun, updateSlip } from "../actions";
 import { emailPayslip, emailRunPayslips } from "../../emails/actions";
+import { isSending } from "@/lib/background-mail";
 import { MailNotReady } from "@/components/email";
 import { mailSetup } from "@/lib/mail";
 
@@ -142,6 +143,8 @@ export default async function PayrollRunPage({ params }: PageProps<"/payroll/[mo
         <div className="mb-6 max-w-2xl">
           {setup !== "READY" ? (
             <MailNotReady setup={setup} admin />
+          ) : isSending(`payslips:${run.id}`) ? (
+            <p className="text-sm text-slate-600" role="status">Payslips are being sent now. Refresh in a minute to see who has theirs; you&apos;ll also get a note in your Inbox.</p>
           ) : notEmailed > 0 ? (
             <ActionForm action={emailRunPayslips.bind(null, run.id)} className="flex flex-wrap items-center gap-3">
               <SubmitButton pendingLabel="Sending payslips…">

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { normalizeMetricPath, recordRequest, reportServerError, telemetrySnapshot } from "../src/lib/telemetry";
+import { normalizeMetricPath, recordRequest, recordVital, reportServerError, telemetrySnapshot, vitalSection } from "../src/lib/telemetry";
 
 test("metrics remove identifying path values and queries", () => {
   assert.equal(normalizeMetricPath("/careers/secret-job?email=private@example.com"), "/careers/[job]");
@@ -42,4 +42,19 @@ test("counters and error references expire within 24 hours", () => {
     assert.equal(telemetrySnapshot().rows.length, 0);
     assert.equal(telemetrySnapshot().errors.length, 0);
   } finally { Date.now = original; }
+});
+
+test("page speed readings keep only the menu section and drop unknown or impossible values", () => {
+  assert.equal(vitalSection("/crm/leads/clx123?tab=notes"), "/crm");
+  assert.equal(vitalSection("/"), "/");
+  assert.equal(vitalSection("/Weird%20Path"), "other");
+  assert.equal(recordVital("LCP", 1200, "/hr/employees/private-person"), true);
+  assert.equal(recordVital("LCP", 4000, "/hr/leave"), true);
+  assert.equal(recordVital("FID", 10, "/hr"), false);
+  assert.equal(recordVital("CLS", -1, "/hr"), false);
+  assert.equal(recordVital("INP", Number.NaN, "/hr"), false);
+  const row = telemetrySnapshot().vitals.find((v) => v.section === "/hr" && v.name === "LCP");
+  assert.equal(row?.count, 2);
+  assert.equal(row?.good, 1);
+  assert.equal(JSON.stringify(telemetrySnapshot()).includes("private-person"), false);
 });
